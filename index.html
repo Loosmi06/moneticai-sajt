@@ -565,6 +565,7 @@ html.js .bento__cell.is-in::after{ animation:sweep 1.4s var(--ease-out) .15s bot
    IZ SHOPA: knjige padaju na policu
    ========================================================= */
 .shelf__grid{ display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:18px; }
+.shelf__side{ display:grid; gap:18px; align-content:center; }
 .feat{
   position:relative; overflow:hidden; isolation:isolate;
   display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); align-items:center;
@@ -835,7 +836,7 @@ html.js [data-live]:not(.is-live) *::after{ animation-play-state:paused !importa
     </nav>
 
     <div class="nav__cta">
-      <a href="/shop#besplatno" class="btn btn--primary btn--sm">Besplatan vodič</a>
+      <a href="/uci-ne-prepisuj" class="btn btn--primary btn--sm">Besplatan vodič</a>
       <button class="nav__burger" aria-label="Otvori meni" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -849,7 +850,7 @@ html.js [data-live]:not(.is-live) *::after{ animation-play-state:paused !importa
   <a href="/vesti">AI Vesti</a>
   <a href="/o-nama">O nama</a>
   <a href="/kontakt">Kontakt</a>
-  <a href="/shop#besplatno" class="btn btn--primary">Preuzmi besplatan vodič</a>
+  <a href="/uci-ne-prepisuj" class="btn btn--primary">Preuzmi besplatan vodič</a>
 </div>
 
 <main>
@@ -901,7 +902,7 @@ html.js [data-live]:not(.is-live) *::after{ animation-play-state:paused !importa
           Pogledaj shop
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <a href="/shop#besplatno" class="btn btn--ghost">Besplatan startni vodič</a>
+        <a href="/uci-ne-prepisuj" class="btn btn--ghost">Besplatan vodič: Uči, ne prepisuj</a>
       </div>
 
       <div class="hero__stats" data-stats>
@@ -1041,20 +1042,36 @@ html.js [data-live]:not(.is-live) *::after{ animation-play-state:paused !importa
     </div>
 
     <div class="shelf__grid">
-      <!-- 7 dana do prvog ai projekta -->
+      <!-- GLAVNI PROIZVOD: Uči, ne prepisuj -->
       <article class="feat reveal" data-tilt>
         <div class="feat__cover">
-          <div class="drop"><img width="348" height="508" src="assets/img/7dana-do-provg-ai-projekta-knjiga.webp?v=2" srcset="assets/img/7dana-do-provg-ai-projekta-knjiga-160w.webp?v=2 160w, assets/img/7dana-do-provg-ai-projekta-knjiga-240w.webp?v=2 240w, assets/img/7dana-do-provg-ai-projekta-knjiga.webp?v=2 348w" sizes="(max-width: 720px) 210px, 270px" alt="7 Dana do Prvog AI Projekta, moneticai" loading="lazy"></div>
+          <div class="drop"><img width="348" height="538" src="assets/img/uci-ne-prepisuj-knjiga.webp?v=1" srcset="assets/img/uci-ne-prepisuj-knjiga-160w.webp?v=1 160w, assets/img/uci-ne-prepisuj-knjiga-240w.webp?v=1 240w, assets/img/uci-ne-prepisuj-knjiga.webp?v=1 348w, assets/img/uci-ne-prepisuj-knjiga-696w.webp?v=1 696w" sizes="(max-width: 720px) 210px, 270px" alt="Uči, ne prepisuj: ChatGPT za školu, moneticai" loading="lazy"></div>
         </div>
         <i class="feat__glare" aria-hidden="true"></i>
         <div class="feat__body">
-          <div class="shelf__tags"><span class="product__tag product__tag--hot">Kurs</span></div>
-          <h3>7 Dana do Prvog AI Projekta</h3>
-          <p>Kurs za sedam dana: 20 minuta dnevno, uz AI alatke praviš brend, logo, landing stranicu, Instagram profil i email listu. Od nule do gotovog starter kita.</p>
+          <div class="shelf__tags"><span class="product__tag product__tag--hot">Novo</span><span class="product__tag">Za roditelje i đake</span></div>
+          <h3>Uči, ne prepisuj: ChatGPT za školu</h3>
+          <p>Za 7 dana ChatGPT od prepisivača postaje AI nastavnik tvog deteta: objašnjava korak po korak, postavlja pitanja i proverava da li je dete razumelo.</p>
           <ul class="product__list">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> 7 zadataka, ~20 min dnevno</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> 7 dana, 15 do 30 min dnevno</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> 20+ gotovih promptova za školu</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Stiže na email odmah</li>
           </ul>
+          <div class="product__foot">
+            <div class="price"><span class="price__free">BESPLATNO</span></div>
+            <a href="/uci-ne-prepisuj" class="btn btn--primary btn--sm">Detalji</a>
+          </div>
+        </div>
+      </article>
+
+      <div class="shelf__side">
+      <!-- 7 dana do prvog ai projekta -->
+      <article class="mini reveal" data-delay="80">
+        <div class="drop"><img width="348" height="508" src="assets/img/7dana-do-provg-ai-projekta-knjiga.webp?v=2" srcset="assets/img/7dana-do-provg-ai-projekta-knjiga-160w.webp?v=2 160w, assets/img/7dana-do-provg-ai-projekta-knjiga-240w.webp?v=2 240w, assets/img/7dana-do-provg-ai-projekta-knjiga.webp?v=2 348w" sizes="104px" alt="7 Dana do Prvog AI Projekta, moneticai" loading="lazy"></div>
+        <div class="mini__body">
+          <div class="shelf__tags"><span class="product__tag">Kurs</span></div>
+          <h3>7 Dana do Prvog AI Projekta</h3>
+          <p>20 minuta dnevno: uz AI alatke praviš brend, logo, landing stranicu, Instagram profil i email listu.</p>
           <div class="product__foot">
             <div class="price"><span class="price__free">BESPLATNO</span></div>
             <a href="/7-dana-do-prvog-ai-projekta" class="btn btn--primary btn--sm">Detalji</a>
@@ -1063,7 +1080,7 @@ html.js [data-live]:not(.is-live) *::after{ animation-play-state:paused !importa
       </article>
 
       <!-- 99 skrivenih kodova -->
-      <article class="mini reveal" data-delay="120">
+      <article class="mini reveal" data-delay="160">
         <div class="drop"><img width="682" height="1019" src="assets/img/99-kodova-chatgpt.webp?v=2" srcset="assets/img/99-kodova-chatgpt-160w.webp?v=2 160w, assets/img/99-kodova-chatgpt-240w.webp?v=2 240w, assets/img/99-kodova-chatgpt-320w.webp?v=2 320w, assets/img/99-kodova-chatgpt.webp?v=2 682w" sizes="104px" alt="99 Skrivenih Kodova za ChatGPT, moneticai" loading="lazy"></div>
         <div class="mini__body">
           <div class="shelf__tags"><span class="product__tag">PDF</span></div>
@@ -1075,6 +1092,7 @@ html.js [data-live]:not(.is-live) *::after{ animation-play-state:paused !importa
           </div>
         </div>
       </article>
+      </div>
     </div>
 
     <div class="shelf__more reveal">
@@ -1126,7 +1144,7 @@ html.js [data-live]:not(.is-live) *::after{ animation-play-state:paused !importa
   </div>
 </section>
 
-<!-- ============ KURS 7 DANA (prijava) ============ -->
+<!-- ============ GLAVNI PROIZVOD: UČI, NE PREPISUJ (prijava) ============ -->
 <section class="section cta-s" id="kurs">
   <div class="container">
     <div class="cta-x reveal reveal--host" data-live>
@@ -1148,22 +1166,22 @@ html.js [data-live]:not(.is-live) *::after{ animation-play-state:paused !importa
         <span class="ring7__node" style="--i:4">5</span>
         <span class="ring7__node" style="--i:5">6</span>
         <span class="ring7__node" style="--i:6">7</span>
-        <img class="ring7__cover" width="348" height="508" src="assets/img/7dana-do-provg-ai-projekta-knjiga.webp?v=2" srcset="assets/img/7dana-do-provg-ai-projekta-knjiga-160w.webp?v=2 160w, assets/img/7dana-do-provg-ai-projekta-knjiga-240w.webp?v=2 240w, assets/img/7dana-do-provg-ai-projekta-knjiga.webp?v=2 348w" sizes="180px" alt="" loading="lazy">
+        <img class="ring7__cover" width="348" height="538" src="assets/img/uci-ne-prepisuj-knjiga.webp?v=1" srcset="assets/img/uci-ne-prepisuj-knjiga-160w.webp?v=1 160w, assets/img/uci-ne-prepisuj-knjiga-240w.webp?v=1 240w, assets/img/uci-ne-prepisuj-knjiga.webp?v=1 348w, assets/img/uci-ne-prepisuj-knjiga-696w.webp?v=1 696w" sizes="180px" alt="" loading="lazy">
       </div>
 
       <div class="cta-x__text">
-        <span class="eyebrow">Besplatan kurs</span>
-        <h2>7 dana. 20 minuta dnevno. Jedan gotov AI projekat.</h2>
-        <p>Ostavi email i kurs stiže odmah. Ako ti se ne svidi, odjaviš se u jednom kliku i nismo se ni posvađali.</p>
+        <span class="eyebrow">Besplatan vodič za roditelje i đake</span>
+        <h2>Uči, ne prepisuj. Za 7 dana ChatGPT postaje AI nastavnik tvog deteta.</h2>
+        <p>15 do 30 minuta dnevno i 20+ gotovih promptova za osnovnu i srednju školu. Ostavi email i vodič stiže odmah.</p>
         <form class="newsletter cta-x__form"
-          action="https://assets.mailerlite.com/jsonp/2517581/forms/199037071407449505/subscribe"
+          action="https://assets.mailerlite.com/jsonp/2517581/forms/201607149407700595/subscribe"
           method="post"
           data-mailerlite
-          data-lead-magnet="Kurs „7 dana do prvog AI projekta“">
+          data-lead-magnet="Vodič „Uči, ne prepisuj“">
           <input type="email" name="fields[email]" placeholder="tvoj@email.com" aria-label="Email adresa" required>
           <input type="hidden" name="ml-submit" value="1">
           <input type="hidden" name="anticsrf" value="true">
-          <button type="submit" class="btn btn--primary btn--shine">Pošalji mi kurs</button>
+          <button type="submit" class="btn btn--primary btn--shine">Pošalji mi vodič</button>
           <p class="consent-note">Klikom na dugme pristaješ da ti šaljemo besplatne materijale i povremene AI savete. Odjava jednim klikom. <a href="/politika-privatnosti">Politika privatnosti</a></p>
         </form>
         <p data-newsletter-msg class="cta-x__msg" style="opacity:0; transition:opacity .3s;"></p>
