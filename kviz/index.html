@@ -358,10 +358,10 @@ main{position:relative;z-index:2}
 .ponuda__lista li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45;color:var(--krem)}
 .ponuda__lista svg{flex:none;width:18px;height:18px;margin-top:2px;color:var(--zar)}
 .ponuda__dno{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:22px}
-.cena{display:flex;align-items:baseline;gap:10px}
+.cena{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;row-gap:2px}
 .cena__sada{font-size:30px;font-weight:800;letter-spacing:-.03em;color:#fff}
 .cena__stara{font-size:17px;font-weight:600;color:var(--krem-3);text-decoration:line-through}
-.cena__oznaka{font-size:12.5px;font-weight:600;color:var(--zar-svetla)}
+.cena__oznaka{flex-basis:100%;font-size:13px;font-weight:600;line-height:1.4;color:var(--zar-svetla)}
 .ponuda__sitno{margin-top:14px;font-size:13px;color:var(--krem-3)}
 .podeli{text-align:center;margin:clamp(34px,6vh,54px) auto 0;max-width:640px}
 .podeli h2{font-size:clamp(20px,2.4vw,24px);font-weight:700;letter-spacing:-.02em}
@@ -595,6 +595,7 @@ body[data-ekran="rezultat"] .dno{display:flex}
     sedamDanaKorica: '/assets/img/7dana-do-provg-ai-projekta-knjiga-240w.webp',
     cenaSada: '$19.99',
     cenaStara: '$29.99',
+    cenaNapomena: 'Cena važi za prvih 20 kupaca, posle toga raste.',
     kvizLink: 'https://moneticai.rs/kviz/',
     // MailerLite: svaka forma upisuje u "Svi pretplatnici" + grupu svog tipa (npr. "Kviz: Strateg")
     mailerliteNalog: '2517581',
@@ -1072,12 +1073,13 @@ body[data-ekran="rezultat"] .dno{display:flex}
         '<div class="ponuda__tekst"><span class="pilula">Tvoj sledeći korak</span><h2 id="hPonuda">KešKlip: Laka AI zarada</h2>' +
         '<p id="ponudaTekst"></p>' +
         '<ul class="ponuda__lista"><li>' + IKONICA_CEK + 'AI videi bez kamere i bez iskustva</li><li>' + IKONICA_CEK + 'Whop Content Rewards: brendovi plaćaju preglede</li><li>' + IKONICA_CEK + 'Od ideje do objave, za 2 sata dnevno</li></ul>' +
-        '<div class="ponuda__dno"><div class="cena"><span class="cena__sada"></span><span class="cena__stara"></span><span class="cena__oznaka">cena za lansiranje</span></div>' +
+        '<div class="ponuda__dno"><div class="cena"><span class="cena__sada"></span><span class="cena__stara"></span><span class="cena__oznaka"></span></div>' +
         '<a class="dugme dugme--glavno" id="ponudaLink" target="_blank" rel="noopener">Pogledaj KešKlip ' + IKONICA_STRELICA + '</a></div>' +
         '<p class="ponuda__sitno">PDF vodič. Kupovina i preuzimanje preko Whop-a.</p></div>';
       $('#ponudaTekst').textContent = T.ponuda;
       $('.cena__sada', ponuda).textContent = PODESAVANJA.cenaSada;
       $('.cena__stara', ponuda).textContent = PODESAVANJA.cenaStara;
+      $('.cena__oznaka', ponuda).textContent = PODESAVANJA.cenaNapomena;
       $('#ponudaLink').href = PODESAVANJA.kesklipLink + '&utm_campaign=kviz_' + tip;
       korica(PODESAVANJA.slikaKesklip, 'Korica e-knjige KešKlip: Laka AI zarada', knjigaK);
     }
