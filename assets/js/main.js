@@ -1,9 +1,41 @@
 /* =========================================================
-   MonetIC AI — main.js
+   moneticai: main.js (redizajn "soba u zlatnom satu")
    Navigacija, animacije, filteri, FAQ, forme
+   Logika je ista kao na sajtu; promene u redizajnu:
+   - poruke formi dobijaju data-stanje="ok" / "greska" (boju daje CSS)
+   - Escape zatvara mobilni meni
+   - lokalni pregled: linkovi tipa /shop rade i kad se sajt otvori
+     duplim klikom (file://) ili sa localhost-a
    ========================================================= */
 (function () {
   'use strict';
+
+  /* ---------- 0. Lokalni pregled (file:// ili localhost) ----------
+     Na pravom sajtu (Cloudflare) adrese su /shop, /vesti...
+     Lokalno te adrese ne postoje, pa ih ovde pretvaramo u shop.html,
+     vesti.html... Na moneticai.rs se ovaj deo uopšte ne izvršava. */
+  var lokalno = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  function lokalnaAdresa(href) {
+    var m = /^\/([^?#]*)([?#].*)?$/.exec(href || '');
+    if (!m || href.indexOf('//') === 0) return null;
+    var p = m[1], ostalo = m[2] || '';
+    if (p === '') p = 'index.html';
+    else if (/\/$/.test(p)) p += 'index.html';
+    else if (!/\.[a-z0-9]+$/i.test(p)) p += '.html';
+    return p + ostalo;
+  }
+  if (lokalno) {
+    document.querySelectorAll('a[href^="/"]').forEach(function (a) {
+      var nova = lokalnaAdresa(a.getAttribute('href'));
+      if (nova) a.setAttribute('href', nova);
+    });
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="/"]');
+      if (!a) return;
+      var nova = lokalnaAdresa(a.getAttribute('href'));
+      if (nova) a.setAttribute('href', nova);
+    }, true);
+  }
 
   /* ---------- 1. Mobilni meni ---------- */
   var burger = document.querySelector('.nav__burger');
@@ -23,6 +55,15 @@
         burger.setAttribute('aria-expanded', 'false');
         document.body.style.overflow = '';
       });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && mobileMenu.classList.contains('is-open')) {
+        mobileMenu.classList.remove('is-open');
+        burger.classList.remove('is-open');
+        burger.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+        burger.focus();
+      }
     });
     window.addEventListener('resize', function () {
       if (window.innerWidth > 960 && mobileMenu.classList.contains('is-open')) {
@@ -211,7 +252,7 @@
       // Fallback: ako Supabase nije podešen, otvori mejl klijent kao ranije
       if (!supabaseClient) {
         var adresa = form.dataset.mailto || 'kontakt@moneticai.rs';
-        var subject = encodeURIComponent('MonetIC AI — ' + tema + ' (' + ime + ')');
+        var subject = encodeURIComponent('moneticai: ' + tema + ' (' + ime + ')');
         var body = encodeURIComponent(
           'Ime: ' + ime + '\nEmail: ' + email + '\nTema: ' + tema + '\n\nPoruka:\n' + poruka
         );
@@ -298,7 +339,7 @@
       if (!valid) {
         if (msg) {
           msg.textContent = 'Unesi ispravnu email adresu.';
-          msg.style.color = '#FFE0DA';
+          msg.setAttribute('data-stanje', 'greska');
           msg.style.opacity = '1';
         }
         return;
@@ -307,7 +348,7 @@
       function showSuccess() {
         if (msg) {
           msg.textContent = 'Hvala, prijavljen si! Javljamo ti se sa najvažnijim AI novostima i korisnim promptovima.';
-          msg.style.color = '#fff';
+          msg.setAttribute('data-stanje', 'ok');
           msg.style.opacity = '1';
         }
         nl.reset();
@@ -336,7 +377,7 @@
           if (res && res.error && res.error.code !== '23505') {
             if (msg) {
               msg.textContent = 'Nešto nije u redu, pokušaj ponovo malo kasnije.';
-              msg.style.color = '#FFE0DA';
+              msg.setAttribute('data-stanje', 'greska');
               msg.style.opacity = '1';
             }
             return;
@@ -347,7 +388,7 @@
           if (submitBtn) submitBtn.disabled = false;
           if (msg) {
             msg.textContent = 'Nešto nije u redu, pokušaj ponovo malo kasnije.';
-            msg.style.color = '#FFE0DA';
+            msg.setAttribute('data-stanje', 'greska');
             msg.style.opacity = '1';
           }
         });
@@ -357,7 +398,7 @@
 
   /* ---------- 7b. MailerLite forme (e-book) ----------
      Napomena: MailerLite-ov endpoint za forme (jsonp/.../subscribe) ne
-     prihvata pozive poslate preko fetch() — vraća grešku 503. Zato mora
+     prihvata pozive poslate preko fetch(), vraća grešku 503. Zato mora
      da se šalje kao pravo slanje forme (kao kad bi korisnik sam kliknuo
      submit), samo u skriveni iframe da se stranica ne osveži. Isti
      pristup koristi i MailerLite-ov zvanični embed kod. */
@@ -387,19 +428,19 @@
           e.preventDefault();
           if (msg) {
             msg.textContent = 'Unesi ispravnu email adresu.';
-            msg.style.color = '#FFE0DA';
+            msg.setAttribute('data-stanje', 'greska');
             msg.style.opacity = '1';
           }
           return;
         }
 
-        // Ne pozivamo e.preventDefault() — forma se stvarno šalje,
+        // Ne pozivamo e.preventDefault(): forma se stvarno šalje,
         // samo u skriveni iframe (target="ml-hidden-frame"), pa se
         // stranica ne osvežava i MailerLite je prihvata.
         if (msg) {
           var leadMagnet = nl.getAttribute('data-lead-magnet') || 'Tvoj vodič';
           msg.textContent = 'Uspešno si se prijavio. ' + leadMagnet + ' upravo stiže na tvoj email 📩\n\nNe vidiš ga za par minuta? Proveri spam ili promocije folder, ponekad tu zna da se sakrije.';
-          msg.style.color = '#fff';
+          msg.setAttribute('data-stanje', 'ok');
           msg.style.opacity = '1';
         }
         if (window.maiTrack) {
@@ -422,7 +463,7 @@
       var msg = form && form.parentElement && form.parentElement.querySelector('[data-newsletter-msg]');
       if (msg) {
         msg.textContent = 'Označi kvadratić da se slažeš sa slanjem mejlova, pa pošalji ponovo.';
-        msg.style.color = '#FFE0DA';
+        msg.setAttribute('data-stanje', 'greska');
         msg.style.opacity = '1';
         msg.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
@@ -437,15 +478,18 @@
   /* ---------- 9. Aktivan link u navigaciji ---------- */
   function normPath(v) {
     v = (v || '').toLowerCase().split('#')[0].split('?')[0];
-    v = v.replace(/\/index\.html$/, '/').replace(/\.html$/, '').replace(/\/+$/, '');
-    return v === '' ? '/' : v;
+    v = v.replace(/\/+$/, '').replace(/(^|\/)(kviz)\/index(\.html)?$/, '$1$2');  // podstranice u svom folderu
+    v = v.split('/').pop() || '';            // poslednji deo adrese (radi i lokalno)
+    v = v.replace(/\.html$/, '');
+    return (v === '' || v === 'index') ? '/' : v;
   }
   var path = normPath(location.pathname);
-  document.querySelectorAll('.nav__links a, .mobile-menu a').forEach(function (a) {
+  document.querySelectorAll('.nav__links a, .mobile-menu nav a').forEach(function (a) {
     var href = a.getAttribute('href') || '';
-    if (href.indexOf('://') > -1) return;
+    if (href.indexOf('://') > -1 || href.charAt(0) === '#') return;
     if (normPath(href) === path) {
       a.classList.add('is-active');
+      a.setAttribute('aria-current', 'page');
     }
   });
 })();

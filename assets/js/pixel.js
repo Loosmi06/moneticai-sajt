@@ -56,20 +56,21 @@
   /* ---------- Baner ---------- */
   var css =
     '.mai-cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:560px;margin:0 auto;' +
-    'background:#121218;color:#F4F4F7;border:1px solid rgba(255,255,255,.16);border-radius:16px;' +
-    'padding:18px 20px;font:14px/1.55 Poppins,system-ui,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.5);' +
+    'background:#211D1A;color:#F8F1E9;border:1px solid rgba(248,241,233,.1);border-radius:0;' +
+    'padding:20px 22px;font:14px/1.55 Inter,system-ui,-apple-system,sans-serif;' +
+    'box-shadow:inset 0 2px 0 #FF8A2B,0 -10px 30px -16px rgba(255,138,43,.6),0 30px 60px -28px rgba(30,20,10,.7);' +
     'transform:translateY(20px);opacity:0;transition:transform .3s ease,opacity .3s ease}' +
     '.mai-cookie.is-on{transform:none;opacity:1}' +
-    '.mai-cookie p{margin:0 0 14px;color:#C9C9D3}' +
-    '.mai-cookie b{color:#F4F4F7;font-weight:600}' +
-    '.mai-cookie a{color:inherit;text-decoration:underline}' +
+    '.mai-cookie p{margin:0 0 14px;color:rgba(248,241,233,.74)}' +
+    '.mai-cookie b{color:#F8F1E9;font-weight:600}' +
+    '.mai-cookie a{color:#FFB066;text-decoration:underline}' +
     '.mai-cookie__btns{display:flex;gap:10px;flex-wrap:wrap}' +
-    '.mai-cookie button{flex:1 1 140px;cursor:pointer;border-radius:999px;padding:11px 18px;' +
-    'font:600 14px Poppins,system-ui,sans-serif;border:1px solid rgba(255,255,255,.16);' +
-    'background:rgba(255,255,255,.06);color:#F4F4F7;transition:background .2s}' +
-    '.mai-cookie button:hover{background:rgba(255,255,255,.12)}' +
+    '.mai-cookie button{flex:1 1 140px;cursor:pointer;border-radius:999px;min-height:46px;padding:0 18px;' +
+    "font:600 14.5px 'Plus Jakarta Sans',Inter,system-ui,sans-serif;border:1px solid rgba(248,241,233,.2);" +
+    'background:transparent;color:#F8F1E9;transition:background-color .2s,border-color .2s}' +
+    '.mai-cookie button:hover{border-color:rgba(248,241,233,.55)}' +
     '.mai-cookie .mai-cookie__yes{background:#FF5733;border-color:#FF5733;color:#fff}' +
-    '.mai-cookie .mai-cookie__yes:hover{background:#ff6a4a}' +
+    '.mai-cookie .mai-cookie__yes:hover{background:#EC4519;border-color:#EC4519}' +
     '@media (prefers-reduced-motion:reduce){.mai-cookie{transition:none}}';
 
   var banner = null;

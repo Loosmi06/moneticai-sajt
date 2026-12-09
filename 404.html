@@ -8,80 +8,87 @@
 <meta name="robots" content="noindex, follow">
 <meta name="author" content="moneticai">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<meta name="theme-color" content="#08080B">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/img/favicon-96x96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/assets/img/favicon-192x192.png" type="image/png" sizes="192x192">
+<meta name="theme-color" content="#F8F2EA">
+<link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="/assets/css/style.css?v=20261006">
+<link rel="stylesheet" href="/assets/css/style.css?v=cz13">
 </head>
 <body>
+<a class="preskoci" href="#sadrzaj">Preskoči na sadržaj</a>
 
+<!-- ============ NAVIGACIJA ============ -->
 <header class="nav">
   <div class="nav__inner">
-    <a href="/" class="brand" aria-label="moneticai početna">
-      <span class="brand__mark"><img width="36" height="36" src="/assets/img/robot-head.webp" srcset="/assets/img/robot-head-80w.webp 80w, /assets/img/robot-head.webp 256w" sizes="36px" alt="moneticai maskota"></span>
-      <span><span class="brand__text">monetic<span>ai</span></span><span class="brand__sub"></span></span>
-    </a>
+    <a href="/" class="brand" aria-label="moneticai početna">monetic<span>ai</span></a>
     <nav class="nav__links" aria-label="Glavna navigacija">
       <a href="/">Početna</a>
+      <a href="/kviz/">Kviz <span class="nav-novo">Novo</span></a>
       <a href="/shop">Shop</a>
-      <a href="/vesti">AI Vesti</a>
+      <a href="/vesti">AI vesti</a>
       <a href="/o-nama">O nama</a>
       <a href="/kontakt">Kontakt</a>
     </nav>
     <div class="nav__cta">
-      <a href="/shop#besplatno" class="btn btn--primary btn--sm">Besplatan vodič</a>
-      <button class="nav__burger" aria-label="Otvori meni" aria-expanded="false"><span></span><span></span><span></span></button>
+      <a href="/shop#besplatno" class="dugme dugme--glavno dugme--malo">Besplatan vodič</a>
+      <button class="nav__burger" type="button" aria-label="Otvori meni" aria-expanded="false" aria-controls="meni"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
-
-<div class="mobile-menu">
-  <a href="/">Početna</a>
-  <a href="/shop">Shop</a>
-  <a href="/vesti">AI Vesti</a>
-  <a href="/o-nama">O nama</a>
-  <a href="/kontakt">Kontakt</a>
-  <a href="/shop#besplatno" class="btn btn--primary">Preuzmi besplatan vodič</a>
+<div class="mobile-menu" id="meni">
+  <div class="mobile-menu__panel">
+    <nav aria-label="Meni">
+      <a href="/"><span>Početna</span> <svg class="ikona" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+      <a href="/kviz/"><span>Kviz <span class="nav-novo">Novo</span></span> <svg class="ikona" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+      <a href="/shop"><span>Shop</span> <svg class="ikona" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+      <a href="/vesti"><span>AI vesti</span> <svg class="ikona" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+      <a href="/o-nama"><span>O nama</span> <svg class="ikona" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+      <a href="/kontakt"><span>Kontakt</span> <svg class="ikona" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+    </nav>
+    <a href="/shop#besplatno" class="dugme dugme--glavno">Preuzmi besplatan vodič</a>
+    <p class="mobile-menu__ig">Prati nas na Instagramu: <a href="https://www.instagram.com/moneticai/" target="_blank" rel="noopener">@moneticai</a></p>
+  </div>
 </div>
 
-<main>
-<section class="page-head grid-bg">
-  <div class="container" style="text-align:center; padding:80px 0;">
-    <img src="/assets/img/razmislja1.webp" srcset="/assets/img/razmislja1-80w.webp 80w, /assets/img/razmislja1-160w.webp 160w, /assets/img/razmislja1-240w.webp 240w, /assets/img/razmislja1-320w.webp 320w, /assets/img/razmislja1.webp 532w" sizes="(max-width: 600px) 251px, (max-width: 960px) 260px, 260px" width="532" height="586" alt="Robot maskota razmišlja" style="width:min(70%,260px); margin:0 auto 24px;">
-    <h1>Ups, ova stranica <span class="grad">ne postoji</span></h1>
-    <p style="max-width:520px; margin:16px auto 28px;">Link je možda zastareo ili je stranica premeštena. Evo gde možeš da nastaviš:</p>
-    <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
-      <a href="/" class="btn btn--primary">Početna</a>
-      <a href="/shop#besplatno" class="btn btn--ghost">Besplatni AI vodiči</a>
-      <a href="/vesti" class="btn btn--ghost">AI vesti</a>
+<main id="sadrzaj">
+<section class="nema-stranice">
+  <div class="kontejner">
+    <div class="pozornica pozornica--bista">
+      <span class="pozornica__prsten"></span>
+      <img src="/assets/img/robot-razmislja.webp" srcset="/assets/img/robot-razmislja-160w.webp 160w, /assets/img/robot-razmislja-320w.webp 320w, /assets/img/robot-razmislja.webp 640w" width="640" height="1237" sizes="230px" alt="Robot maskota razmišlja">
+    </div>
+    <div class="pilule" style="justify-content:center;margin-top:6px"><span class="pilula">Greška 404</span></div>
+    <h1>Ups, ova stranica <span class="narandza">ne postoji</span></h1>
+    <p>Link je možda zastareo ili je stranica premeštena. Evo gde možeš da nastaviš:</p>
+    <div class="dugmad dugmad--centar">
+      <a href="/" class="dugme dugme--glavno">Početna</a>
+      <a href="/shop#besplatno" class="dugme dugme--staklo">Besplatni AI vodiči</a>
+      <a href="/vesti" class="dugme dugme--staklo">AI vesti</a>
     </div>
   </div>
 </section>
 </main>
 
+<!-- ============ FUTER ============ -->
 <footer class="footer">
-  <div class="container">
+  <div class="footer__panel">
     <div class="footer__grid">
-      <div>
-        <a href="/" class="brand" style="margin-bottom:16px;">
-          <span class="brand__mark"><img width="36" height="36" src="/assets/img/robot-head.webp" srcset="/assets/img/robot-head-80w.webp 80w, /assets/img/robot-head.webp 256w" sizes="36px" alt=""></span>
-          <span><span class="brand__text">monetic<span>ai</span></span><span class="brand__sub"></span></span>
-        </a>
-        <p>Učimo te da koristiš veštačku inteligenciju na način koji ti štedi vreme i donosi prihod — jednostavno, na srpskom.</p>
+      <div class="footer__o">
+        <a href="/" class="brand" aria-label="moneticai početna">monetic<span>ai</span></a>
+        <p>Učimo te da koristiš veštačku inteligenciju na način koji ti štedi vreme i donosi prihod, jednostavno i na srpskom.</p>
         <div class="socials">
-          <a href="https://www.instagram.com/moneticai/" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a>
-          <!--<a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M22 12s0-3.5-.5-5c-.3-1-1-1.8-2-2C17.7 4.5 12 4.5 12 4.5s-5.7 0-7.5.5c-1 .2-1.7 1-2 2C2 8.5 2 12 2 12s0 3.5.5 5c.3 1 1 1.8 2 2 1.8.5 7.5.5 7.5.5s5.7 0 7.5-.5c1-.2 1.7-1 2-2 .5-1.5.5-5 .5-5z"/><path d="m10 15 5-3-5-3z" fill="currentColor" stroke="none"/></svg></a> -->
-          <!--<a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3c.5 2.5 2 4 4.5 4.3v3.2c-1.7 0-3.3-.5-4.5-1.4v6.3a6.2 6.2 0 1 1-5.3-6.1v3.3a3 3 0 1 0 2.1 2.8V3z"/></svg></a> -->
+          <a href="https://www.instagram.com/moneticai/" aria-label="Instagram" target="_blank" rel="noopener"><svg class="ikona" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+          <!--<a href="#" aria-label="YouTube"></a> -->
+          <!--<a href="#" aria-label="TikTok"></a> -->
         </div>
       </div>
       <div>
         <h2 class="footer__title">Stranice</h2>
         <div class="footer__links">
-          <a href="/">Početna</a><a href="/shop">Shop</a><a href="/vesti">AI Vesti</a><a href="/o-nama">O nama</a><a href="/kontakt">Kontakt</a>
+          <a href="/">Početna</a><a href="/kviz/">Kviz: koji si tip AI kreatora?</a><a href="/shop">Shop</a><a href="/vesti">AI vesti</a><a href="/o-nama">O nama</a><a href="/kontakt">Kontakt</a>
         </div>
       </div>
       <div>
@@ -90,27 +97,28 @@
           <a href="/shop#e-knjige">E-knjige i vodiči</a><a href="/shop#kursevi">Kursevi</a><a href="/shop#alati">AI alati</a><a href="/shop#besplatno">Besplatno</a>
         </div>
       </div>
-      <div>
+      <div class="footer__nl">
         <h2 class="footer__title">Ostani u toku</h2>
-        <p style="margin-bottom:14px;">Jedan mejl nedeljno: najvažnije AI vesti i po jedan prompt koji odmah možeš da iskoristiš.</p>
-        <form class="newsletter" data-newsletter style="max-width:100%;">
-          <input type="email" placeholder="tvoj@email.com" aria-label="Email adresa" required style="background:rgba(255,255,255,.05); border-color:var(--line); color:var(--text);">
-          <button type="submit" class="btn btn--primary btn--sm">Prijavi se</button>
-        
-          <p class="consent-note" style="flex-basis:100%; margin:2px 0 0; opacity:.8;">Klikom na dugme pristaješ da ti šaljemo besplatne materijale i povremene AI savete. Odjava jednim klikom. <a href="/politika-privatnosti">Politika privatnosti</a></p>
+        <p>Jedan mejl nedeljno: najvažnije AI vesti i po jedan prompt koji odmah možeš da iskoristiš.</p>
+        <form class="newsletter" data-newsletter>
+          <input type="email" placeholder="tvoj@email.com" aria-label="Email adresa" autocomplete="email" required>
+          <button type="submit" class="dugme dugme--glavno dugme--malo">Prijavi se</button>
+          <p class="consent-note">Klikom na dugme pristaješ da ti šaljemo besplatne materijale i povremene AI savete. Odjava jednim klikom. <a href="/politika-privatnosti">Politika privatnosti</a></p>
         </form>
-        <p data-newsletter-msg style="opacity:0; transition:opacity .3s; margin-top:10px; font-size:13px;"></p>
+        <p data-newsletter-msg></p>
       </div>
     </div>
     <div class="footer__bottom">
-      <span>© <span data-year>2026</span> monetic<span class="ai-o">ai</span>. Sva prava zadržana.</span>
-      <span>Neki linkovi ka alatima su <a href="/uslovi-koriscenja#affiliate" style="color:inherit;text-decoration:underline;">affiliate linkovi</a>, cena za tebe ostaje ista.</span>
-      <span class="footer__legal"><a href="/politika-privatnosti">Politika privatnosti</a> · <a href="/uslovi-koriscenja">Uslovi korišćenja</a> · <a href="/politika-privatnosti#kolacici" data-cookie-settings>Kolačići</a></span>
+      <span>&copy; <span data-year>2026</span> monetic<span class="ai-o">ai</span>. Sva prava zadržana.</span>
+      <span>Neki linkovi ka alatima su <a href="/uslovi-koriscenja#affiliate">affiliate linkovi</a>, cena za tebe ostaje ista.</span>
+      <span class="footer__legal"><a href="/politika-privatnosti">Politika privatnosti</a><a href="/uslovi-koriscenja">Uslovi korišćenja</a><a href="/politika-privatnosti#kolacici" data-cookie-settings>Kolačići</a></span>
     </div>
   </div>
 </footer>
 
-<script src="/assets/js/pixel.js?v=20261011"></script>
-<script src="/assets/js/main.js?v=20261012"></script>
+
+<script src="/assets/js/pixel.js?v=cz13"></script>
+<script src="/assets/js/main.js?v=cz13"></script>
+<script src="/assets/js/pokret.js?v=cz13"></script>
 </body>
 </html>
