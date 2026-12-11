@@ -895,3 +895,49 @@ html:not(.js) .nered__cip{transform:none}
 .product__media:has(img[src*="robot-razmislja"]){display:block;padding:0}
 .product__media img[src*="robot-razmislja"]{position:absolute;left:50%;top:20px;transform:translateX(-50%);width:auto;height:150%;max-height:none;max-width:none;filter:drop-shadow(0 10px 18px rgba(70,30,6,.25))}
 .product:hover .product__media img[src*="robot-razmislja"]{transform:translateX(-50%) translateY(-4px)}
+
+/* =========================================================
+   SHOP NA TELEFONU: kompaktne kartice u redu (slika levo, tekst desno)
+   ========================================================= */
+@media (max-width:699px){
+  /* filteri u jednom redu, klize levo-desno */
+  .filters{flex-wrap:nowrap;overflow-x:auto;gap:8px;margin:0 calc(var(--margina) * -1) 18px;padding:2px var(--margina) 6px;
+    scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 28px),transparent)}
+  .filters::-webkit-scrollbar{display:none}
+  .filter{flex:none;min-height:38px;padding:0 15px;font-size:13.5px}
+
+  .proizvodi{gap:12px}
+  .product{display:grid;grid-template-columns:118px minmax(0,1fr);min-height:150px;box-shadow:0 1px 2px rgba(30,26,23,.05)}
+  .product:hover{transform:none}
+  .product__media{height:auto;min-height:100%;padding:14px 10px;border-bottom:0;border-right:1px solid var(--ivica);
+    background:radial-gradient(90% 60% at 30% 100%,rgba(255,150,60,.35),rgba(255,150,60,0) 70%),linear-gradient(180deg,#FBF2E8,#F4DFC9)}
+  .product__media::after{left:auto;top:0;bottom:0;right:0;width:2px;height:auto;box-shadow:-3px 0 10px rgba(255,138,43,.5)}
+  .product__media img{max-height:122px;filter:drop-shadow(0 8px 10px rgba(70,30,6,.35))}
+  .product:hover .product__media img{transform:none}
+  .product__media--foto{padding:0}
+  .product__media--foto img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover}
+  .product__media img[src*="robot-razmislja"]{top:10px;width:96%;height:auto}
+  .product:hover .product__media img[src*="robot-razmislja"]{transform:translateX(-50%)}
+
+  .product__body{padding:14px 14px 14px 16px;gap:0}
+  .product__body .oznake{margin-bottom:8px;gap:5px}
+  .product__body .oznake .pilula{font-size:11px;padding:5px 7px}
+  .product__body .oznake .pilula:nth-child(n+2){display:none}
+  .product__body h3{font-size:16px;line-height:1.28}
+  .product__body > p{margin:6px 0 0;font-size:13.5px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .product__body .spisak{display:none}
+  .product__body .dno-kartice,.product__body .spisak + .dno-kartice{margin-top:auto;padding-top:12px;border-top:0;gap:8px;flex-wrap:nowrap}
+  .product__body .cena-oznaka{font-size:12px;letter-spacing:.06em}
+  .product__body .dno-kartice .dugme{min-height:36px;padding:0 14px;font-size:13.5px;gap:6px}
+  .product__body .dno-kartice .dugme .ikona{width:15px;height:15px}
+
+  /* vrh shopa i napomena */
+  .glava-strane__vizual .lepeza{--velicina:300px;aspect-ratio:3/2}
+  .note{padding:14px 16px;font-size:13.5px}
+  /* CTA blok na dnu: slika manja */
+  .ponuda{padding:26px 20px 24px;gap:18px}
+  .ponuda__vizual{padding:0}
+  .ponuda__vizual::before{width:170px}
+  .ponuda__vizual img{width:118px}
+  .ponuda__tekst h2{font-size:24px;margin-top:12px}
+}
