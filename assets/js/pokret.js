@@ -140,9 +140,9 @@
     var tag = $('[data-signal-tag]', kutija);
     var datum = $('[data-signal-date]', kutija);
     var vesti = [
-      { t: 'Apple razmatrao zamenu 5.000 radnika podrške AI-jem', g: 'Biznis', d: '09.10.2026.' },
-      { t: 'Google pušta Gemini agenta sa sopstvenom email adresom', g: 'Alati', d: '08.10.2026.' },
-      { t: 'USA Today tuži OpenAI za preko 250 miliona dolara', g: 'Regulativa', d: '08.10.2026.' }
+      { t: 'YouTube više ne plaća pesme koje je ceo napravio AI', g: 'Video i zvuk', d: '04.12.2026.' },
+      { t: 'ChatGPT Dots agenti stižu u Plus paket', g: 'Alati', d: '02.12.2026.' },
+      { t: 'Gemini 4 prevodi razgovor uživo na 70+ jezika', g: 'Alati', d: '02.12.2026.' }
     ];
     var znaci = 'ABCDEFGHIJKLMNOPRSTUVZČĆŠĐŽ#%&*+=<>/0123456789';
     var i = 1, tajmer = 0, raf = 0, radi = false;
