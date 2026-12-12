@@ -63,16 +63,16 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/img/favicon-96x96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/assets/img/favicon-192x192.png" type="image/png" sizes="192x192">
-<meta name="theme-color" content="#F8F2EA">
-<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#FFFFFF">
+<link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="assets/css/style.css?v=cz16">
+<link rel="stylesheet" href="assets/css/novi.css?v=n4">
+<link rel="stylesheet" href="assets/css/stranice.css?v=s1">
 </head>
 <body>
 <a class="preskoci" href="#sadrzaj">Preskoči na sadržaj</a>
 
-<!-- ============ NAVIGACIJA ============ -->
+<!-- ============ NAVIGACIJA: lebdeća traka ============ -->
 <header class="nav">
   <div class="nav__inner">
     <a href="/" class="brand" aria-label="moneticai početna">monetic<span>ai</span></a>
@@ -85,7 +85,7 @@
       <a href="/kontakt">Kontakt</a>
     </nav>
     <div class="nav__cta">
-      <a href="#preuzmi" class="dugme dugme--glavno dugme--malo">Preuzmi besplatno</a>
+      <a href="/uci-ne-prepisuj" class="btn btn--o btn--sm">Besplatan vodič</a>
       <button class="nav__burger" type="button" aria-label="Otvori meni" aria-expanded="false" aria-controls="meni"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -93,15 +93,15 @@
 <div class="mobile-menu" id="meni">
   <div class="mobile-menu__panel">
     <nav aria-label="Meni">
-      <a href="/"><span>Početna</span> <svg class="ikona" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
-      <a href="/kviz/"><span>Kviz <span class="nav-novo">Novo</span></span> <svg class="ikona" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
-      <a href="/shop"><span>Shop</span> <svg class="ikona" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
-      <a href="/vesti"><span>AI vesti</span> <svg class="ikona" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
-      <a href="/o-nama"><span>O nama</span> <svg class="ikona" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
-      <a href="/kontakt"><span>Kontakt</span> <svg class="ikona" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+      <a href="/"><span>Početna</span></a>
+      <a href="/kviz/"><span>Kviz <span class="nav-novo">Novo</span></span></a>
+      <a href="/shop"><span>Shop</span></a>
+      <a href="/vesti"><span>AI vesti</span></a>
+      <a href="/o-nama"><span>O nama</span></a>
+      <a href="/kontakt"><span>Kontakt</span></a>
     </nav>
-    <a href="#preuzmi" class="dugme dugme--glavno">Preuzmi besplatan vodič</a>
-    <p class="mobile-menu__ig">Prati nas na Instagramu: <a href="https://www.instagram.com/moneticai/" target="_blank" rel="noopener">@moneticai</a></p>
+    <a href="/uci-ne-prepisuj" class="btn btn--o btn--block">Preuzmi besplatan vodič</a>
+    <p class="mobile-menu__ig">Instagram: <a href="https://www.instagram.com/moneticai/" target="_blank" rel="noopener">@moneticai</a></p>
   </div>
 </div>
 
@@ -110,7 +110,7 @@
 <!-- Forma šalje mejl u MailerLite formu "Uči, ne prepisuj" (grupe "Uči, ne prepisuj" i
      "Svi pretplatnici"). Ulazak u grupu pokreće automatizaciju "Uči, ne prepisuj: dostava PDF-a". -->
 <section class="hero hero--proizvod" id="preuzmi">
-  <div class="kontejner hero__inner">
+  <div class="wrap"><div class="hero__inner">
     <div class="hero__tekst">
       <nav class="crumbs" aria-label="Putanja">
         <a href="/">Početna</a>
@@ -132,7 +132,7 @@
         <input type="email" name="fields[email]" placeholder="tvoj@email.com" aria-label="Email adresa" autocomplete="email" required>
         <input type="hidden" name="ml-submit" value="1">
         <input type="hidden" name="anticsrf" value="true">
-        <button type="submit" class="dugme dugme--glavno">Pošalji mi besplatan vodič <svg class="ikona" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button type="submit" class="btn btn--o">Pošalji mi besplatan vodič <svg class="ikona" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </form>
       <p class="consent-note consent-note--svetla">Klikom na dugme pristaješ da ti pošaljemo vodič i povremene AI savete. Odjava jednim klikom. <a href="/politika-privatnosti">Politika privatnosti</a></p>
       <p data-newsletter-msg></p>
@@ -160,21 +160,22 @@
       <p class="dial__cap"><b data-dial-day>Dan 1</b><span data-dial-topic>Bezbedan početak</span></p>
     </div>
   </div>
+</div>
 </section>
 
 <!-- ============ PROMPTOVI IZ VODIČA (podsetnik za sto) ============ -->
-<div class="traka" aria-hidden="true">
+<div class="wrap traka-red"><div class="traka" aria-hidden="true">
   <div class="traka__staza">
     <span>Pravilo</span><span>Objasni</span><span>Tri načina</span><span>Sažmi</span><span>Kviz</span><span>Kartice</span><span>Nagoveštaj</span><span>Provera</span><span>Sastav</span><span>Jezik</span><span>Kontrolni</span><span>Usmeno</span>
     <span>Pravilo</span><span>Objasni</span><span>Tri načina</span><span>Sažmi</span><span>Kviz</span><span>Kartice</span><span>Nagoveštaj</span><span>Provera</span><span>Sastav</span><span>Jezik</span><span>Kontrolni</span><span>Usmeno</span>
   </div>
-</div>
+</div></div>
 
 <!-- ============ PROBLEM: prepisivač ili nastavnik ============ -->
 <section class="sekcija">
-  <div class="kontejner duo-s__grid">
+  <div class="wrap duo-s__grid">
     <div>
-      <h2 class="naslov-sekcije reveal">Pitanje nije da li će dete koristiti ChatGPT, <span class="narandza">nego kako.</span></h2>
+      <h2 class="h2 reveal">Pitanje nije da li će dete koristiti ChatGPT, <span class="narandza">nego kako.</span></h2>
       <p class="uvodni reveal" data-delay="100" style="margin-top:18px">
         „Reši mi zadatak“ daje gotov odgovor i ništa ne nauči.
         „Objasni mi korak po korak“ daje <b>strpljivog AI nastavnika</b>. Vodič pokazuje kako, u 7 malih koraka.
@@ -209,10 +210,10 @@
 
 <!-- ============ ZA KOGA JE ============ -->
 <section class="sekcija sekcija--bez-vrha">
-  <div class="kontejner">
+  <div class="wrap">
     <div class="glava reveal">
       <span class="pilula" style="justify-self:start">Za koga je</span>
-      <h2 class="naslov-sekcije">Ovaj vodič je za tebe <span class="narandza">ako...</span></h2>
+      <h2 class="h2">Ovaj vodič je za tebe <span class="narandza">ako...</span></h2>
     </div>
     <ul class="fit">
       <li class="kartica kartica--svetla reveal"><span class="fit__tick"><svg class="ikona" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><div><h3>Dete već koristi ChatGPT</h3><p>A ti nisi siguran da li uči ili samo prepisuje gotove odgovore.</p></div></li>
@@ -225,10 +226,10 @@
 
 <!-- ============ ŠTA DETE UME POSLE 7 DANA ============ -->
 <section class="sekcija sekcija--bez-vrha">
-  <div class="kontejner">
+  <div class="wrap">
     <div class="glava glava--centar reveal">
       <span class="pilula">Na kraju sedmog dana</span>
-      <h2 class="naslov-sekcije">Ovo dete ume samostalno, <span class="narandza">uz AI kao nastavnika</span></h2>
+      <h2 class="h2">Ovo dete ume samostalno, <span class="narandza">uz AI kao nastavnika</span></h2>
       <p class="uvodni">Ne teorija o veštačkoj inteligenciji, nego navike koje ostaju. Svaki dan se završava jednim rezultatom koji ti možeš da proveriš, a dete da pokaže.</p>
     </div>
     <div class="kit kartica--tamna reveal" data-kit>
@@ -245,7 +246,7 @@
       </div>
     </div>
     <div class="dugmad dugmad--centar reveal" style="margin-top:26px">
-      <a href="#preuzmi" class="dugme dugme--glavno">Želim vodič za svoje dete <svg class="ikona" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="#preuzmi" class="btn btn--o">Želim vodič za svoje dete <svg class="ikona" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <span class="sitno">Besplatno, stiže odmah na mejl.</span>
     </div>
   </div>
@@ -253,10 +254,10 @@
 
 <!-- ============ PREGLED PO DANIMA ============ -->
 <section class="sekcija sekcija--bez-vrha">
-  <div class="kontejner">
+  <div class="wrap">
     <div class="glava glava--centar reveal">
       <span class="pilula">Plan po danima</span>
-      <h2 class="naslov-sekcije">Jedan dan, jedan <span class="narandza">konkretan rezultat</span></h2>
+      <h2 class="h2">Jedan dan, jedan <span class="narandza">konkretan rezultat</span></h2>
       <p class="uvodni">Svaki dan traje 15 do 30 minuta i gradi se na prethodnom. Prompt kopiraš, delove u [uglastim zagradama] zameniš svojim i to je to.</p>
     </div>
     <div class="tl" data-tl>
@@ -279,7 +280,7 @@
       </ol>
     </div>
     <div class="dugmad dugmad--centar reveal" style="margin-top:30px">
-      <a href="#preuzmi" class="dugme dugme--glavno">Pošalji mi plan za 7 dana <svg class="ikona" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="#preuzmi" class="btn btn--o">Pošalji mi plan za 7 dana <svg class="ikona" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <span class="sitno">Prvi dan traje 15 minuta. Možete da počnete već večeras.</span>
     </div>
   </div>
@@ -287,7 +288,7 @@
 
 <!-- ============ ISKRENO ============ -->
 <section class="sekcija sekcija--bez-vrha">
-  <div class="kontejner">
+  <div class="wrap">
     <div class="honest">
       <div class="honest--yes kartica kartica--svetla reveal">
         <h3><span class="ikonica ikonica--vatra"><svg class="ikona" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span> Šta ovaj vodič jeste</h3>
@@ -311,10 +312,10 @@
 
 <!-- ============ KAKO DO NJEGA ============ -->
 <section class="sekcija sekcija--bez-vrha">
-  <div class="kontejner">
+  <div class="wrap">
     <div class="glava glava--centar reveal">
       <span class="pilula">Kako do njega</span>
-      <h2 class="naslov-sekcije">Tri koraka, <span class="narandza">minut posla</span></h2>
+      <h2 class="h2">Tri koraka, <span class="narandza">minut posla</span></h2>
     </div>
     <div class="flow">
       <article class="flow__step kartica kartica--svetla reveal">
@@ -341,10 +342,10 @@
 
 <!-- ============ FAQ ============ -->
 <section class="sekcija sekcija--bez-vrha" id="faq">
-  <div class="kontejner pitanja">
+  <div class="wrap pitanja">
     <div class="pitanja__strana reveal">
       <span class="pilula">Pitanja</span>
-      <h2 class="naslov-sekcije" style="margin-top:14px">Pre nego što <span class="narandza">ostaviš mejl</span></h2>
+      <h2 class="h2" style="margin-top:14px">Pre nego što <span class="narandza">ostaviš mejl</span></h2>
       <div class="pozornica pozornica--bista">
         <span class="pozornica__prsten"></span>
         <img src="assets/img/robot-razmislja.webp" srcset="assets/img/robot-razmislja-160w.webp 160w, assets/img/robot-razmislja-320w.webp 320w, assets/img/robot-razmislja.webp 640w" width="640" height="1237" sizes="250px" alt="" loading="lazy">
@@ -389,7 +390,7 @@
 
 <!-- ============ FINALNI CTA ============ -->
 <section class="sekcija sekcija--bez-vrha">
-  <div class="kontejner">
+  <div class="wrap">
     <div class="ponuda kartica--tamna reveal">
       <div class="ponuda__vizual">
         <img src="assets/img/uci-ne-prepisuj-knjiga.webp?v=1" srcset="assets/img/uci-ne-prepisuj-knjiga-160w.webp?v=1 160w, assets/img/uci-ne-prepisuj-knjiga-240w.webp?v=1 240w, assets/img/uci-ne-prepisuj-knjiga.webp?v=1 348w, assets/img/uci-ne-prepisuj-knjiga-696w.webp?v=1 696w" width="348" height="538" sizes="210px" alt="" loading="lazy">
@@ -406,7 +407,7 @@
           <input type="email" name="fields[email]" placeholder="tvoj@email.com" aria-label="Email adresa" autocomplete="email" required>
           <input type="hidden" name="ml-submit" value="1">
           <input type="hidden" name="anticsrf" value="true">
-          <button type="submit" class="dugme dugme--glavno">Pošalji mi besplatan vodič</button>
+          <button type="submit" class="btn btn--o">Pošalji mi besplatan vodič</button>
           <p class="consent-note">Klikom na dugme pristaješ da ti pošaljemo vodič i povremene AI savete. Odjava jednim klikom. <a href="/politika-privatnosti">Politika privatnosti</a></p>
         </form>
         <p data-newsletter-msg></p>
@@ -418,44 +419,41 @@
 
 <!-- ============ FUTER ============ -->
 <footer class="footer">
-  <div class="footer__panel">
-    <div class="footer__grid">
-      <div class="footer__o">
-        <a href="/" class="brand" aria-label="moneticai početna">monetic<span>ai</span></a>
-        <p>Učimo te da koristiš veštačku inteligenciju na način koji ti štedi vreme i donosi prihod, jednostavno i na srpskom.</p>
-        <div class="socials">
-          <a href="https://www.instagram.com/moneticai/" aria-label="Instagram" target="_blank" rel="noopener"><svg class="ikona" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a>
-          <!--<a href="#" aria-label="YouTube"></a> -->
-          <!--<a href="#" aria-label="TikTok"></a> -->
+  <div class="wrap">
+    <div class="footer__card">
+      <div class="footer__vrh">
+        <div class="footer__o">
+          <a href="/" class="brand brand--svetli" aria-label="moneticai početna">monetic<span>ai</span></a>
+          <p>AI na srpskom, jednostavno: da ti štedi vreme i donosi prihod.</p>
+          <div class="socials">
+            <a href="https://www.instagram.com/moneticai/" aria-label="Instagram" target="_blank" rel="noopener"><svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+          </div>
         </div>
-      </div>
-      <div>
-        <h2 class="footer__title">Stranice</h2>
-        <div class="footer__links">
-          <a href="/">Početna</a><a href="/kviz/">Kviz: koji si tip AI kreatora?</a><a href="/shop">Shop</a><a href="/vesti">AI vesti</a><a href="/o-nama">O nama</a><a href="/kontakt">Kontakt</a>
+        <div class="footer__kol">
+          <h2 class="footer__naslov">Stranice</h2>
+          <a href="/">Početna</a><a href="/kviz/">Kviz</a><a href="/shop">Shop</a><a href="/vesti">AI vesti</a><a href="/o-nama">O nama</a><a href="/kontakt">Kontakt</a>
         </div>
-      </div>
-      <div>
-        <h2 class="footer__title">Kategorije</h2>
-        <div class="footer__links">
+        <div class="footer__kol footer__kol--kat">
+          <h2 class="footer__naslov">Kategorije</h2>
           <a href="/shop#e-knjige">E-knjige i vodiči</a><a href="/shop#kursevi">Kursevi</a><a href="/shop#alati">AI alati</a><a href="/shop#besplatno">Besplatno</a>
         </div>
+        <div class="footer__nl">
+          <h2 class="footer__naslov">Ostani u toku</h2>
+          <p>Jedan mejl nedeljno: najvažnije AI vesti i jedan prompt.</p>
+          <form class="newsletter newsletter--futer" data-newsletter>
+            <input type="email" placeholder="tvoj@email.com" aria-label="Email adresa" autocomplete="email" required>
+            <button type="submit" class="btn btn--o btn--sm">Prijavi se</button>
+            <p class="consent-note">Klikom na dugme pristaješ da ti šaljemo besplatne materijale i povremene AI savete. Odjava jednim klikom. <a href="/politika-privatnosti">Politika privatnosti</a></p>
+          </form>
+          <p data-newsletter-msg></p>
+        </div>
       </div>
-      <div class="footer__nl">
-        <h2 class="footer__title">Ostani u toku</h2>
-        <p>Jedan mejl nedeljno: najvažnije AI vesti i po jedan prompt koji odmah možeš da iskoristiš.</p>
-        <form class="newsletter" data-newsletter>
-          <input type="email" placeholder="tvoj@email.com" aria-label="Email adresa" autocomplete="email" required>
-          <button type="submit" class="dugme dugme--glavno dugme--malo">Prijavi se</button>
-          <p class="consent-note">Klikom na dugme pristaješ da ti šaljemo besplatne materijale i povremene AI savete. Odjava jednim klikom. <a href="/politika-privatnosti">Politika privatnosti</a></p>
-        </form>
-        <p data-newsletter-msg></p>
+      <div class="footer__dno">
+        <span>&copy; <span data-year>2026</span> monetic<span class="ai-o">ai</span>. Sva prava zadržana.</span>
+        <span>Neki linkovi ka alatima su <a href="/uslovi-koriscenja#affiliate">affiliate linkovi</a>, cena za tebe ostaje ista.</span>
+        <span class="footer__pravno"><a href="/politika-privatnosti">Privatnost</a><a href="/uslovi-koriscenja">Uslovi</a><a href="/politika-privatnosti#kolacici" data-cookie-settings>Kolačići</a></span>
       </div>
-    </div>
-    <div class="footer__bottom">
-      <span>&copy; <span data-year>2026</span> monetic<span class="ai-o">ai</span>. Sva prava zadržana.</span>
-      <span>Neki linkovi ka alatima su <a href="/uslovi-koriscenja#affiliate">affiliate linkovi</a>, cena za tebe ostaje ista.</span>
-      <span class="footer__legal"><a href="/politika-privatnosti">Politika privatnosti</a><a href="/uslovi-koriscenja">Uslovi korišćenja</a><a href="/politika-privatnosti#kolacici" data-cookie-settings>Kolačići</a></span>
+      <span class="footer__znak" aria-hidden="true">moneticai</span>
     </div>
   </div>
 </footer>
@@ -464,7 +462,7 @@
 <!-- ============ LEPLJIVO DUGME (telefon) ============ -->
 <div class="sticky-cta" aria-hidden="true">
   <div class="sticky-cta__txt"><b>Besplatan vodič za roditelje</b><span>7 dana · 15 do 30 min dnevno</span></div>
-  <a href="#preuzmi" class="dugme dugme--glavno dugme--malo" tabindex="-1">Preuzmi</a>
+  <a href="#preuzmi" class="btn btn--o btn--sm" tabindex="-1">Preuzmi</a>
 </div>
 
 <script src="assets/js/pixel.js?v=cz14"></script>

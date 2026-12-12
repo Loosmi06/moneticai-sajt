@@ -16,7 +16,9 @@ moneticai/
 ├── kontakt.html        → Kontakt (forma)
 ├── README.md           → ovo uputstvo
 └── assets/
-    ├── css/style.css   → sav dizajn (boje, tipografija, responsive)
+    ├── css/novi.css    → osnova novog izgleda + početna (boje, font, meni, futer)
+    ├── css/stranice.css → ostale stranice (shop, vesti, proizvodi, pravne...)
+    ├── css/style.css   → stari izgled (više ga ne koristi nijedna stranica iz menija)
     ├── js/main.js      → meni, filteri, FAQ, forme, animacije
     ├── fonts/          → Poppins (lokalno — sajt radi i bez interneta)
     └── img/            → maskota (pozadina uklonjena, PNG sa providnošću)
@@ -159,6 +161,6 @@ na svakoj podlozi. Ako dodaješ nove slike, drži ih u `assets/img/` i ubaci sa
 - **SEO:** svaka stranica ima svoj `<title>` i `<meta name="description">` — promeni ih
   ako menjaš sadržaj. Za lepši prikaz na društvenim mrežama, `og:image` u `index.html`
   treba da vodi na punu adresu (npr. `https://moneticai.rs/assets/img/robot-hero.png`).
-- **Boje** se menjaju na jednom mestu — na vrhu `assets/css/style.css`, u `:root` bloku
+- **Boje** se menjaju na jednom mestu — na vrhu `assets/css/novi.css`, u `:root` bloku
   (`--brand: #FF5733`).
 - **Vesti stare brzo.** Datumi u sadržaju su iz avgusta 2026 — osveži ih kad okačiš sajt.

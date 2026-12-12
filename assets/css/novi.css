@@ -1,10 +1,11 @@
 /* =========================================================
-   moneticai: NOVA POČETNA (test verzija)
+   moneticai: NOVI IZGLED SAJTA (osnova + početna)
    Moderan, svetao, "tech" izgled: belo i grafitno crno,
    narandžasta samo kao akcenat, soba u zlatnom satu samo u
-   hero kartici. Mali radijusi (10 do 24px), tanke ivice
-   od 1px, meke senke i zamućeno staklo (isti jezik kao
+   hero kartici početne. Mali radijusi (10 do 24px), tanke
+   ivice od 1px, meke senke i zamućeno staklo (isti jezik kao
    novi reelovi). Font: Geist (sve), logo ostaje Poppins.
+   Podstranice dodatno učitavaju stranice.css.
    ========================================================= */
 
 /* ===== Fontovi ===== */
