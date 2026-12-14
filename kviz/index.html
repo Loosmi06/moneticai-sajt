@@ -721,9 +721,6 @@ body:not([data-ekran="uvod"]) .scena::after{content:"";position:absolute;inset:0
   var PODESAVANJA = {
     // KešKlip studio (landing stranica). utm oznake pokazuju da je posetilac došao iz kviza
     studioLink: 'https://moneticai.rs/kesklip/?utm_source=kviz&utm_medium=sajt&utm_campaign=mit_ili_istina',
-    // linkovi u objašnjenjima tvrdnji 4 i 5
-    capcutLink: 'https://www.capcut.com/',      // ovde ide tvoj affiliate link
-    elevenlabsLink: 'https://elevenlabs.io/',   // ovde ide tvoj affiliate link
     kvizLink: 'https://moneticai.rs/kviz/',
     // MailerLite
     mailerliteNalog: '2517581',
@@ -747,7 +744,7 @@ body:not([data-ekran="uvod"]) .scena::after{content:"";position:absolute;inset:0
 
   /* ===== Tvrdnje =====
      odgovor: 'mit' ili 'istina'
-     objasnjenje: [[capcut|CapCut]] postaje link iz PODESAVANJA (capcutLink)
+     objasnjenje: [[kljuc|Naziv]] postaje link iz PODESAVANJA (kljucLink)
      znanje: rečenica koja se pojavljuje u rezultatu, u kartici "Šta sada znaš" */
   var TVRDNJE = [
     { tekst: 'Neki brendovi plaćaju obične ljude da prave kratke videe, za svakih 1.000 pregleda.',
@@ -764,11 +761,11 @@ body:not([data-ekran="uvod"]) .scena::after{content:"";position:absolute;inset:0
       znanje: 'Postoje kampanje za video bez lica.' },
     { tekst: 'Treba ti skupa oprema i plaćen program za montažu.',
       odgovor: 'mit',
-      objasnjenje: 'Na startu su dovoljni telefon ili računar i besplatni alati, na primer [[capcut|CapCut]] za montažu.',
+      objasnjenje: 'Na startu su dovoljni telefon ili računar i besplatni alati, na primer CapCut za montažu.',
       znanje: 'Za početak su dovoljni besplatni alati.' },
     { tekst: 'AI može da ti smisli ideju, napiše tekst i napravi glas za video.',
       odgovor: 'istina',
-      objasnjenje: 'Najveći deo posla danas može da uradi AI. Claude ti piše ideje i tekst, glas možeš da napraviš u [[elevenlabs|ElevenLabs]], a ti biraš i proveravaš.',
+      objasnjenje: 'Najveći deo posla danas može da uradi AI. Claude ti piše ideje i tekst, glas možeš da napraviš u ElevenLabs-u, a ti biraš i proveravaš.',
       znanje: 'Ideju, tekst i glas može da ti uradi AI.' },
     { tekst: 'Već prvi video donosi zaradu.',
       odgovor: 'mit',
