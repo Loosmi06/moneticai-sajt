@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Koji si tip AI kreatora? | moneticai</title>
-<meta name="description" content="Besplatan kviz od 7 pitanja: saznaj koji si tip AI kreatora i dobij plan za prva 3 dana.">
-<!-- Stranica se ne pojavljuje na Google-u i nije povezana sa ostatkom sajta. Ulazi se samo preko linka. -->
+<title>Mit ili istina? Zarada od kratkih videa | moneticai</title>
+<meta name="description" content="Besplatan kviz od 6 tvrdnji. Proveri šta je mit, a šta istina o zaradi od kratkih videa.">
+<!-- Kviz "Mit ili istina". Vodi posetioca na KešKlip studio (/kesklip/). -->
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#F8F2EA">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="moneticai">
-<meta property="og:title" content="Koji si tip AI kreatora?">
-<meta property="og:description" content="7 pitanja, 2 minuta i tvoj plan za prva 3 dana.">
+<meta property="og:title" content="Mit ili istina? Zarada od kratkih videa">
+<meta property="og:description" content="6 tvrdnji, 2 minuta. Koliko ti znaš o zaradi od videa?">
 <meta property="og:image" content="https://moneticai.rs/kviz/slike/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -465,6 +465,61 @@ body:not([data-ekran="uvod"]) .scena::after{content:"";position:absolute;inset:0
 .knjiga{border-radius:2px 4px 4px 2px}
 .cena__oznaka{color:var(--zar-svetla)}
 </style>
+<style>
+/* ===== MIT ILI ISTINA: dodaci za ovu verziju kviza (dizajn ostaje isti) ===== */
+
+/* tvrdnja stoji u navodnicima */
+.pitanje--tvrdnja::before{content:"„";color:var(--zar)}
+.pitanje--tvrdnja::after{content:"“";color:var(--zar)}
+
+/* dva odgovora, jedan pored drugog */
+.odgovori--dva{grid-template-columns:1fr 1fr}
+.odgovori--dva .odgovor{font-family:var(--naslov);font-weight:700;font-size:18px;min-height:64px;letter-spacing:-.01em}
+.odgovor__znak{display:none;flex:none;width:22px;height:22px}
+.odgovor__znak svg{width:100%;height:100%}
+.odgovori.zakljucani .odgovor{cursor:default;pointer-events:none}
+.odgovori.zakljucani .odgovor__taster{display:none}
+.odgovor.tacan{border-color:var(--zar);background:rgba(255,118,56,.17);box-shadow:0 0 0 1px rgba(255,138,43,.4),0 0 28px -8px rgba(255,120,50,.75)}
+.odgovor.tacan .odgovor__krug{border-color:var(--zar);box-shadow:0 0 12px rgba(255,138,43,.85)}
+.odgovor.tacan .odgovor__krug::after{transform:scale(1)}
+.odgovor.tacan .odgovor__znak{display:block;color:var(--zar)}
+.odgovor.promasen{border-color:rgba(255,138,117,.5);background:rgba(255,110,90,.08)}
+.odgovor.promasen .odgovor__tekst{text-decoration:line-through;text-decoration-color:rgba(255,138,117,.85);text-decoration-thickness:2px}
+.odgovor.promasen .odgovor__znak{display:block;color:#FF8A75}
+.odgovor.ugaseno{opacity:.4}
+
+/* objašnjenje posle odgovora */
+.otkrice{margin-top:16px;padding:18px;border-radius:16px;background:rgba(255,244,232,.06);border:1px solid var(--ivica-tamna)}
+.otkrice[hidden]{display:none}
+.otkrice.ulazi{animation:ulaz .45s cubic-bezier(.2,.8,.2,1) both}
+.otkrice__glava{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-bottom:8px}
+.otkrice__oznaka{font-family:var(--naslov);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;line-height:1;padding:7px 10px;background:var(--zar);color:#1E1A17}
+.otkrice__presuda{font-family:var(--naslov);font-weight:700;font-size:18px;letter-spacing:-.01em;line-height:1.3;color:var(--krem)}
+.otkrice__tekst{font-size:15.5px;line-height:1.55;color:var(--krem-2)}
+.otkrice__tekst a{color:var(--zar-svetla);font-weight:600;text-underline-offset:3px}
+.otkrice__tekst a:hover{color:#FFC58F}
+.otkrice .dugme{width:100%;margin-top:16px}
+
+/* rezultat: šta sada znaš */
+.rez__broj{font-variant-numeric:tabular-nums}
+.znanje-kartica{margin-top:4px}
+.znanje{list-style:none;display:grid;gap:10px;margin-top:8px}
+@media (min-width:760px){.znanje{grid-template-columns:1fr 1fr;gap:12px 14px}}
+.znanje li{display:flex;align-items:flex-start;gap:12px;padding:13px 14px;background:var(--bg);border:1px solid var(--ivica);font-size:15.5px;line-height:1.45;color:#463E37}
+.znanje__znak{flex:none;width:26px;height:26px;display:grid;place-items:center;background:var(--narandza);color:#fff}
+.znanje__znak svg{width:15px;height:15px}
+.znanje li.novo .znanje__znak{background:var(--tamno);color:var(--zar)}
+.znanje__tekst{flex:1}
+.znanje__novo{display:inline-block;margin-left:6px;vertical-align:1px;font-family:var(--naslov);font-weight:700;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;line-height:1;padding:5px 7px;background:var(--tamno);color:var(--zar);white-space:nowrap}
+.znanje-kartica .jaca__citat{margin-top:20px}
+
+/* poziv u KešKlip studio */
+.ponuda__robot{width:140px;height:auto;filter:drop-shadow(0 22px 26px rgba(0,0,0,.5)) drop-shadow(0 0 26px rgba(255,138,43,.22))}
+@media (min-width:760px){.ponuda__robot{width:170px}}
+.ponuda__tekst > p + p{margin-top:10px}
+.besplatno{flex-basis:100%;font-family:var(--naslov);font-weight:700;font-size:20px;line-height:1.3;letter-spacing:-.01em;color:#fff}
+.besplatno span{color:var(--zar)}
+</style>
 </head>
 <body data-ekran="uvod">
 
@@ -494,11 +549,11 @@ body:not([data-ekran="uvod"]) .scena::after{content:"";position:absolute;inset:0
       <div class="uvod__tekst">
         <div class="uvod__pilule">
           <span class="pilula">Besplatan kviz</span>
-          <span class="pilula">7 pitanja</span>
+          <span class="pilula">6 tvrdnji</span>
           <span class="pilula">2 minuta</span>
         </div>
-        <h1 class="uvod__naslov" id="uvodNaslov" tabindex="-1"><span>Koji si tip</span> <span class="narandza">AI kreatora?</span></h1>
-        <p class="uvod__opis">Odgovori iskreno na 7 kratkih pitanja. Saznaćeš svoju jaču stranu u pravljenju klipova i dobiti plan za prva 3 dana, prilagođen tvom vremenu.</p>
+        <h1 class="uvod__naslov" id="uvodNaslov" tabindex="-1"><span>Mit ili</span> <span class="narandza">istina?</span></h1>
+        <p class="uvod__opis">6 tvrdnji o zaradi od kratkih videa. Za svaku odluči da li je mit ili istina, a posle svakog odgovora odmah vidiš kako je zapravo.</p>
         <div class="uvod__akcija">
           <button class="dugme dugme--glavno" id="kreni" type="button">Počni kviz</button>
           <p class="uvod__sitno">Na kraju upišeš email i rezultat se odmah otvara.</p>
@@ -506,33 +561,38 @@ body:not([data-ekran="uvod"]) .scena::after{content:"";position:absolute;inset:0
       </div>
     </div>
     <div class="tipovi">
-      <p class="tipovi__naslov">Jedan od ova 4 tipa je tvoj</p>
+      <p class="tipovi__naslov">Šta ćeš saznati</p>
       <ul>
-        <li><span class="tipovi__ikonica" data-ikonica="m"></span>Montažer</li>
-        <li><span class="tipovi__ikonica" data-ikonica="h"></span>Majstor hookova</li>
-        <li><span class="tipovi__ikonica" data-ikonica="s"></span>Strateg</li>
-        <li><span class="tipovi__ikonica" data-ikonica="i"></span>Istraživač</li>
+        <li><span class="tipovi__ikonica" data-ikonica="novac"></span>Ko plaća preglede</li>
+        <li><span class="tipovi__ikonica" data-ikonica="ljudi"></span>Da li ti trebaju pratioci</li>
+        <li><span class="tipovi__ikonica" data-ikonica="kamera"></span>Da li moraš da snimaš sebe</li>
+        <li><span class="tipovi__ikonica" data-ikonica="ai"></span>Šta AI radi umesto tebe</li>
       </ul>
     </div>
   </section>
 
-  <!-- ========== 2. KVIZ ========== -->
-  <section class="ekran" id="kviz" hidden aria-label="Pitanja">
+  <!-- ========== 2. TVRDNJE ========== -->
+  <section class="ekran" id="kviz" hidden aria-label="Tvrdnje">
     <div class="panel">
       <div class="kviz__vrh">
-        <button class="nazad" id="nazad" type="button" aria-label="Prethodno pitanje">
+        <button class="nazad" id="nazad" type="button" aria-label="Prethodna tvrdnja">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
         </button>
-        <p class="kviz__brojac" aria-live="polite">Pitanje <b id="brojPitanja">1</b> od 7</p>
+        <p class="kviz__brojac" aria-live="polite">Tvrdnja <b id="brojPitanja">1</b> od 6</p>
         <div class="mini" id="mini" aria-hidden="true">
           <span class="mini__lice"></span>
           <svg viewBox="0 0 48 48"><circle class="mini__staza" cx="24" cy="24" r="21.5"/><circle class="mini__luk" id="miniLuk" cx="24" cy="24" r="21.5" pathLength="100"/></svg>
         </div>
       </div>
       <div id="kvizTelo">
-        <h2 class="pitanje" id="pitanje" tabindex="-1"></h2>
-        <p class="pitanje__pomoc" id="pomoc"></p>
-        <div class="odgovori" id="odgovori"></div>
+        <h2 class="pitanje pitanje--tvrdnja" id="pitanje" tabindex="-1"></h2>
+        <p class="pitanje__pomoc" id="pomoc">Mit ili istina? Prvi utisak je najiskreniji.</p>
+        <div class="odgovori odgovori--dva" id="odgovori"></div>
+        <div class="otkrice" id="otkrice" hidden aria-live="polite">
+          <div class="otkrice__glava"><span class="otkrice__oznaka" id="otkriceOznaka"></span><span class="otkrice__presuda" id="otkricePresuda"></span></div>
+          <p class="otkrice__tekst" id="otkriceTekst"></p>
+          <button class="dugme dugme--glavno" id="dalje" type="button">Sledeća tvrdnja</button>
+        </div>
       </div>
     </div>
   </section>
@@ -544,11 +604,11 @@ body:not([data-ekran="uvod"]) .scena::after{content:"";position:absolute;inset:0
         <img id="analizaSlika" alt="" width="760" height="760">
         <svg class="punjenje" viewBox="0 0 100 100" aria-hidden="true"><circle id="punjenjeLuk" cx="50" cy="50" r="47.4" pathLength="100"/></svg>
       </div>
-      <h2 id="analizaNaslov" tabindex="-1">Slažem tvoj rezultat</h2>
+      <h2 id="analizaNaslov" tabindex="-1">Računam tvoj rezultat</h2>
       <ul class="analiza__koraci" id="koraci" aria-live="polite">
-        <li>Gledam šta ti ide najbolje</li>
-        <li>Upoređujem te sa 4 tipa kreatora</li>
-        <li>Prilagođavam plan tvom vremenu</li>
+        <li>Brojim tačne odgovore</li>
+        <li>Gledam šta te je najviše iznenadilo</li>
+        <li>Spremam tvoj sledeći korak</li>
       </ul>
     </div>
   </section>
@@ -558,11 +618,11 @@ body:not([data-ekran="uvod"]) .scena::after{content:"";position:absolute;inset:0
     <div class="panel kapija">
       <div class="kapija__pregled" aria-hidden="true">
         <span class="kapija__lice"></span>
-        <span class="kapija__magla"><b id="maglaIme">Majstor hookova</b><span>Jača strana, profil i plan za 3 dana</span></span>
+        <span class="kapija__magla"><b id="maglaIme">4 od 6 tačno</b><span>Tvoj rezultat i šta sada znaš</span></span>
         <span class="kapija__brava"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span>
       </div>
       <h2 id="emailNaslov" tabindex="-1">Tvoj rezultat je spreman</h2>
-      <p class="kapija__opis">Upiši email i odmah vidi svoj tip kreatora, profil i plan za prva 3 dana.</p>
+      <p class="kapija__opis">Upiši email i odmah vidi svoj rezultat i šta sada znaš o zaradi od videa.</p>
       <form class="forma" id="forma" novalidate>
         <label class="sr-only" for="polje">Email adresa</label>
         <input class="polje" id="polje" name="fields[email]" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="tvoj@email.com" required aria-describedby="poruka">
@@ -579,43 +639,46 @@ body:not([data-ekran="uvod"]) .scena::after{content:"";position:absolute;inset:0
       <header class="rez__glava">
         <div class="rez__slika">
           <div class="kartica-tipa" id="rezKartica">
-            <img id="rezSlika" alt="" width="800" height="800">
+            <img id="rezSlika" alt="moneticai robot u narandžastom prstenu" width="800" height="800">
             <svg class="prsten__sjaj" id="rezSjaj" viewBox="0 0 100 100" aria-hidden="true"><circle id="rezSjajKrug" cx="50" cy="50" r="33.5" pathLength="100" transform="rotate(-90 50 50)"/></svg>
           </div>
           <span class="rez__ikonica" id="rezIkonica" aria-hidden="true"></span>
         </div>
-        <span class="pilula">Tvoj tip kreatora</span>
-        <h1 class="rez__ime" id="rezIme" tabindex="-1"><small>Ti si</small><span class="narandza" id="rezImeTekst"></span></h1>
+        <span class="pilula">Tvoj rezultat</span>
+        <h1 class="rez__ime" id="rezIme" tabindex="-1"><small>Tačnih odgovora</small><span class="narandza rez__broj" id="rezImeTekst"></span></h1>
         <p class="rez__kratko" id="rezKratko"></p>
       </header>
 
-      <div class="rez__mreza">
-        <section class="kartica kartica--svetla kartica--jaca" aria-labelledby="hJaca">
-          <h2 id="hJaca">Tvoja jača strana</h2>
-          <p id="rezJaca"></p>
-          <p class="jaca__citat" id="rezCitat"></p>
-        </section>
-        <section class="kartica kartica--tamna" aria-labelledby="hProfil">
-          <h2 id="hProfil">Tvoj profil kreatora</h2>
-          <ul class="profil" id="rezProfil"></ul>
-          <p class="profil__drugi" id="rezDrugi"></p>
-        </section>
-      </div>
-
-      <section class="kartica kartica--svetla plan" aria-labelledby="hPlan">
-        <div class="plan__glava">
-          <h2 id="hPlan">Tvoj plan za prva 3 dana</h2>
-          <span class="plan__stanje" id="planStanje" aria-live="polite">0 od 3 urađeno</span>
-        </div>
-        <ol class="plan__dani" id="rezPlan"></ol>
-        <p class="plan__napomena" id="planNapomena"></p>
+      <section class="kartica kartica--svetla znanje-kartica" aria-labelledby="hZnanje">
+        <h2 id="hZnanje">Šta sada znaš</h2>
+        <ul class="znanje" id="rezZnanje"></ul>
+        <p class="jaca__citat">Brend te ne plaća za pratioce, nego za preglede.</p>
       </section>
 
-      <section class="kartica kartica--tamna ponuda" id="ponuda" aria-labelledby="hPonuda"></section>
+      <section class="kartica kartica--tamna ponuda" id="ponuda" aria-labelledby="hPonuda">
+        <div class="ponuda__vizual">
+          <img class="ponuda__robot" src="../assets/img/robot-mase-320w.webp" alt="Robot domaćin KešKlip studija maše" width="320" height="474" loading="lazy" decoding="async">
+        </div>
+        <div class="ponuda__tekst">
+          <span class="pilula">Tvoj sledeći korak</span>
+          <h2 id="hPonuda">Uđi u KešKlip studio</h2>
+          <p>Za clipping si verovatno već čuo. Ali za Content Rewards, gde te brend plaća za preglede, nisam video da iko na Balkanu priča.</p>
+          <p>U KešKlip studiju vidiš kako to izgleda iznutra i da li je za tebe.</p>
+          <ul class="ponuda__lista">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Šta je Content Rewards i kako radi</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Koji si tip kreatora</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Plan za prva 3 dana</li>
+          </ul>
+          <div class="ponuda__dno">
+            <p class="besplatno">Celo objašnjenje je <span>besplatno.</span></p>
+            <a class="dugme dugme--glavno" id="ponudaLink" href="https://moneticai.rs/kesklip/">Uđi u studio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+      </section>
 
       <section class="podeli" aria-labelledby="hPodeli">
         <h2 id="hPodeli">Podeli svoj rezultat</h2>
-        <p>Sačuvaj sliku za Story ili pošalji kviz drugaru da vidiš koji je on tip.</p>
+        <p>Sačuvaj sliku za Story ili pošalji kviz drugaru da vidiš koliko on zna.</p>
         <div class="podeli__dugmad">
           <button class="dugme dugme--tamno" id="dugmeStory" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 8v6m-3-3l3 3 3-3"/></svg>
@@ -648,160 +711,99 @@ body:not([data-ekran="uvod"]) .scena::after{content:"";position:absolute;inset:0
 </div>
 
 <div class="obavestenje" id="obavestenje" role="status" aria-live="polite"></div>
-
 <script>
 (function () {
   'use strict';
 
   /* =====================================================
-     PODEŠAVANJA: ovde menjaš linkove, cene i MailerLite.
+     PODEŠAVANJA: ovde menjaš linkove.
      ===================================================== */
   var PODESAVANJA = {
-    // KešKlip na Whop-u (utm oznake pokazuju da je kupac došao iz kviza)
-    kesklipLink: 'https://whop.com/moneticai/products/kesklip-laka-ai-zarada/?utm_source=kviz&utm_medium=sajt',
-    // Besplatan vodič "7 dana do prvog AI projekta"
-    sedamDanaLink: 'https://moneticai.rs/7-dana-do-prvog-ai-projekta?utm_source=kviz&utm_medium=sajt',
-    sedamDanaKorica: '/assets/img/7dana-do-provg-ai-projekta-knjiga-240w.webp',
-    cenaSada: '$19.99',
-    cenaStara: '$29.99',
-    cenaNapomena: 'Cena važi za prvih 20 kupaca, posle toga raste.',
+    // KešKlip studio (landing stranica). utm oznake pokazuju da je posetilac došao iz kviza
+    studioLink: 'https://moneticai.rs/kesklip/?utm_source=kviz&utm_medium=sajt&utm_campaign=mit_ili_istina',
+    // linkovi u objašnjenjima tvrdnji 4 i 5
+    capcutLink: 'https://www.capcut.com/',      // ovde ide tvoj affiliate link
+    elevenlabsLink: 'https://elevenlabs.io/',   // ovde ide tvoj affiliate link
     kvizLink: 'https://moneticai.rs/kviz/',
-    // MailerLite: svaka forma upisuje u "Svi pretplatnici" + grupu svog tipa (npr. "Kviz: Strateg")
+    // MailerLite
     mailerliteNalog: '2517581',
-    mailerliteForme: {
-      m: '206341053315286578',
-      h: '206341053866837585',
-      s: '206341054359668369',
-      i: '206341054958405309'
-    },
-    // Slike tipova i položaj prstena na slici (centar x, centar y, poluprečnik, u % širine)
-    slikeTipova: {
-      m: { src: 'slike/tip-montazer.webp', prsten: [49.42, 47.42, 32.01] },
-      h: { src: 'slike/tip-hookovi.webp', prsten: [49.65, 47.47, 31.46] },
-      s: { src: 'slike/tip-strateg.webp', prsten: [50.08, 47.55, 31.59] },
-      i: { src: 'slike/tip-istrazivac.webp', prsten: [49.30, 47.41, 31.76] }
-    },
-    slikaKesklip: 'slike/kesklip.webp'
+    // forma "Kviz Mit ili istina (email za rezultat)": upisuje u "Svi pretplatnici" i "Kviz: Mit ili istina"
+    formaRezultat: '206838128147694621',
+    // forma "Kviz Mit ili istina (klik na KešKlip studio)": upisuje u "Kviz: kliknuo na KešKlip studio",
+    // pa podsetnik posle 2 dana ne ide onima koji su već otišli u studio
+    formaKlikStudio: '206838129033741603'
   };
 
   var IKONICE = {
-    m: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg>',
-    h: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="4.3" r="1.8"/><path d="M15 6.2v8.3a5.3 5.3 0 0 1-10.6 0V12l3 3"/></svg>',
-    s: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5h17"/><path d="M6.5 17v-4M11.5 17V9.5M16.5 17v-6"/><path d="M5 8.5l5-4 4 3 5.5-4"/></svg>',
-    i: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z" fill="currentColor" fill-opacity=".25"/></svg>'
+    novac: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9" cy="6.5" rx="6" ry="2.8"/><path d="M3 6.5v4.6c0 1.6 2.7 2.8 6 2.8s6-1.2 6-2.8V6.5"/><path d="M3 11.1v4.6c0 1.6 2.7 2.8 6 2.8 1.1 0 2.2-.1 3-.4"/><ellipse cx="17" cy="14.8" rx="4.5" ry="2.2"/><path d="M12.5 14.8v3.4c0 1.2 2 2.2 4.5 2.2s4.5-1 4.5-2.2v-3.4"/></svg>',
+    ljudi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18.4 14.6c1.8.8 2.8 2.5 3.1 5.4"/></svg>',
+    kamera: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6.5" width="13" height="11" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/></svg>',
+    ai: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5l1.9 5.1 5.1 1.9-5.1 1.9L11 17.5l-1.9-5.1L4 10.5l5.1-1.9z"/><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>',
+    sijalica: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>'
   };
   var IKONICA_CEK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
-  var IKONICA_STRELICA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+  var IKONICA_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>';
+  var IKONICA_DALJE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
-  /* ===== Tipovi ===== */
-  var TIPOVI = {
-    m: {
-      ime: 'Montažer',
-      kratko: 'Ti vidiš klip pre nego što ga napraviš. Rez, tempo i slika su tvoj jezik.',
-      jaca: 'Imaš oko za ono što drži pažnju: dobar rez, pravi trenutak i ritam koji ne pušta. U kratkom videu to je pola posla, a AI ti danas skraćuje montažu sa sati na minute.',
-      plan: [
-        'Izaberi jednu temu i pogledaj 10 klipova iz nje koji su dobro prošli. Zapiši kakav im je tempo i koliko traju.',
-        'Napravi 3 kratka klipa od 15 do 30 sekundi. Ne juri savršenstvo, juri ritam.',
-        'Objavi najbolji klip i posle 24 sata zapiši broj pregleda. To ti je početna brojka.'
-      ],
-      ponuda: 'Imaš osećaj za video. U KešKlip-u je sistem kako da od toga napraviš zaradu kroz Whop kampanje, za 2 sata dnevno.',
-      drugi: 'Tvoj drugi tip je Montažer, pa ti ni montaža neće biti mrska.',
-      story: 'Vidim klip pre nego što ga napravim.'
-    },
-    h: {
-      ime: 'Majstor hookova',
-      kratko: 'Znaš šta treba reći da neko prestane da skroluje. Prve 3 sekunde su tvoj teren.',
-      jaca: 'Prve tri sekunde odlučuju da li će neko odgledati klip do kraja. Ti prirodno osećaš koja rečenica kači, a to je veština koju je najteže naučiti.',
-      plan: [
-        'Uz Claude ili ChatGPT napiši 10 prvih rečenica za klipove na jednu temu.',
-        'Izaberi 3 najjače i pretvori ih u klipove sa tekstom na ekranu.',
-        'Objavi sva 3 klipa i uporedi koja rečenica je zadržala ljude najduže.'
-      ],
-      ponuda: 'Tvoji hookovi mogu da donose novac. KešKlip ti pokazuje kako da ih pretvoriš u plaćene preglede.',
-      drugi: 'Tvoj drugi tip je Majstor hookova, pa umeš i sa rečima, a to svakom klipu diže šanse.',
-      story: 'Moja prva rečenica zaustavlja skrol.'
-    },
-    s: {
-      ime: 'Strateg',
-      kratko: 'Dok drugi skroluju, ti gledaš brojke. Ne zanima te samo šta prolazi, nego zašto prolazi.',
-      jaca: 'Kad razumeš obrazac iza uspešnog klipa, ne praviš sadržaj napamet. To ti štedi vreme i diže šanse da svaki sledeći klip bude pogodak.',
-      plan: [
-        'Pronađi 5 klipova u jednoj temi koji imaju više pregleda nego što nalog ima pratilaca.',
-        'Zapiši šta im je zajedničko: dužina, prva rečenica, tema i tekst na ekranu.',
-        'Napravi svoj klip po tom obrascu i objavi ga.'
-      ],
-      ponuda: 'Strategija bez sistema ostaje na papiru. U KešKlip-u je ceo put od izbora kampanje do isplate.',
-      drugi: 'Tvoj drugi tip je Strateg, pa ćeš brže od drugih videti šta radi, a šta ne.',
-      story: 'Ja ne pogađam. Ja čitam brojke.'
-    },
-    i: {
-      ime: 'Istraživač',
-      kratko: 'Još upoznaješ AI i to je dobar početak. Ti voliš da razumeš stvari pre nego što kreneš.',
-      jaca: 'Ljudi koji prvo nauče osnove kasnije brže napreduju i ređe odustaju. Tvoj sledeći korak nije zarada, nego jedan mali AI projekat koji ćeš stvarno završiti.',
-      plan: [
-        'Otvori besplatan nalog na ChatGPT-u ili Claude-u i postavi mu 5 pitanja o temi koja te zanima.',
-        'Zamoli AI da ti napiše tekst za kratak video na tu temu i pročitaj ga naglas.',
-        'Kreni sa besplatnim vodičem 7 dana do prvog AI projekta.'
-      ],
-      drugi: 'Tvoj drugi tip je Istraživač, a to znači da ne odustaješ dok ne razumeš kako nešto radi.',
-      story: 'Prvo razumem, pa krenem.'
-    }
-  };
-
-  /* ===== Pitanja (redosled odgovora je namerno izmešan) ===== */
-  var PITANJA = [
-    { tekst: 'Gledaš klip koji je eksplodirao. Šta prvo primetiš?', pomoc: 'Prvi utisak je najiskreniji. Ne razmišljaj predugo.', odgovori: [
-      { t: 's', tekst: 'Broj pregleda i temu koja je pogodila' },
-      { t: 'm', tekst: 'Montažu, rezove i tempo' },
-      { t: 'i', tekst: 'Ništa posebno, samo ga pogledam' },
-      { t: 'h', tekst: 'Prvu rečenicu koja me je zakačila' } ] },
-    { tekst: 'Na grupnom projektu ti obično:', pomoc: 'Izaberi ono što najčešće radiš, ne ono što bi voleo.', odgovori: [
-      { t: 'h', tekst: 'Pišem tekst ili prezentujem' },
-      { t: 'i', tekst: 'Radim ono što mi kažu i učim usput' },
-      { t: 'm', tekst: 'Sređujem da sve izgleda dobro' },
-      { t: 's', tekst: 'Pravim plan i delim zadatke' } ] },
-    { tekst: 'Šta bi ti bilo najzabavnije da radiš sat vremena?', pomoc: '', odgovori: [
-      { t: 'm', tekst: 'Da sečem i slažem video' },
-      { t: 's', tekst: 'Da istražujem šta je trenutno popularno' },
-      { t: 'h', tekst: 'Da smišljam naslove i fore' },
-      { t: 'i', tekst: 'Da gledam tutorijale i učim nešto novo' } ] },
-    { tekst: 'Kad koristiš AI, najviše ga koristiš za:', pomoc: 'Ako AI tek upoznaješ, to je sasvim u redu.', odgovori: [
-      { t: 'i', tekst: 'Skoro ga i ne koristim' },
-      { t: 'h', tekst: 'Pisanje teksta' },
-      { t: 's', tekst: 'Istraživanje i ideje' },
-      { t: 'm', tekst: 'Slike ili video' } ] },
-    { tekst: 'Objavljivanje klipova na TikToku i Instagramu ti je:', pomoc: '', odgovori: [
-      { t: 's', tekst: 'Posao kao svaki drugi' },
-      { t: 'm', tekst: 'Zabavno' },
-      { t: 'h', tekst: 'OK, ako je tekst dobar' },
-      { t: 'i', tekst: 'Neprijatno, ne znam da li bih' } ] },
-    { tekst: 'Šta bi te najviše motivisalo?', pomoc: '', odgovori: [
-      { t: 'm', tekst: 'Da napravim nešto što izgleda profesionalno' },
-      { t: 'i', tekst: 'Da konačno razumem kako sve to radi' },
-      { t: 's', tekst: 'Da gledam kako brojke rastu' },
-      { t: 'h', tekst: 'Da moja rečenica obiđe internet' } ] },
-    { tekst: 'Koliko vremena realno imaš dnevno?', pomoc: 'Ovo ne menja tvoj tip, samo tempo tvog plana.', vreme: true, odgovori: [
-      { v: 0, tekst: 'Manje od sat vremena' },
-      { v: 1, tekst: 'Između 1 i 2 sata' },
-      { v: 2, tekst: '2 sata ili više' } ] }
+  /* ===== Tvrdnje =====
+     odgovor: 'mit' ili 'istina'
+     objasnjenje: [[capcut|CapCut]] postaje link iz PODESAVANJA (capcutLink)
+     znanje: rečenica koja se pojavljuje u rezultatu, u kartici "Šta sada znaš" */
+  var TVRDNJE = [
+    { tekst: 'Neki brendovi plaćaju obične ljude da prave kratke videe, za svakih 1.000 pregleda.',
+      odgovor: 'istina',
+      objasnjenje: 'Zove se Content Rewards. Brend otvori kampanju, a ti dobijaš novac za svakih 1.000 pregleda koje tvoj video skupi. Koliko tačno, zavisi od kampanje.',
+      znanje: 'Brendovi kroz Content Rewards plaćaju za svakih 1.000 pregleda.' },
+    { tekst: 'Da bi ti brend platio preglede, prvo moraš da imaš puno pratilaca.',
+      odgovor: 'mit',
+      objasnjenje: 'Brend plaća preglede videa, a ne broj pratilaca. Možeš da kreneš i sa potpuno novim nalogom.',
+      znanje: 'Pratioci nisu uslov. Plaćaju se pregledi videa.' },
+    { tekst: 'Moraš da pokažeš lice na snimku.',
+      odgovor: 'mit',
+      objasnjenje: 'Biraš kampanje koje dozvoljavaju video bez lica, na primer animaciju, snimak ekrana ili ruke sa proizvodom.',
+      znanje: 'Postoje kampanje za video bez lica.' },
+    { tekst: 'Treba ti skupa oprema i plaćen program za montažu.',
+      odgovor: 'mit',
+      objasnjenje: 'Na startu su dovoljni telefon ili računar i besplatni alati, na primer [[capcut|CapCut]] za montažu.',
+      znanje: 'Za početak su dovoljni besplatni alati.' },
+    { tekst: 'AI može da ti smisli ideju, napiše tekst i napravi glas za video.',
+      odgovor: 'istina',
+      objasnjenje: 'Najveći deo posla danas može da uradi AI. Claude ti piše ideje i tekst, glas možeš da napraviš u [[elevenlabs|ElevenLabs]], a ti biraš i proveravaš.',
+      znanje: 'Ideju, tekst i glas može da ti uradi AI.' },
+    { tekst: 'Već prvi video donosi zaradu.',
+      odgovor: 'mit',
+      objasnjenje: 'Prvi videi često imaju malo pregleda. To je normalno dok se nalog ne zagreje. Ni Milošu, osnivaču moneticai, prvih 7 videa nije donelo ništa.',
+      znanje: 'Prvi videi često imaju malo pregleda, i to je normalno.' }
   ];
-  var BROJ_TIPSKIH = 6;
+  var ODGOVORI = [{ v: 'mit', tekst: 'Mit' }, { v: 'istina', tekst: 'Istina' }];
+  var POHVALE = ['Tačno!', 'Pogodak.', 'Tako je.'];
+  var UTESE = ['Ovo mnogi promaše.', 'Nije, ali sad znaš.', 'Ovde se mnogi prevare.'];
+
+  function tekstZaRezultat(s) {
+    if (s === TVRDNJE.length) return 'Svih 6 tačno. Teško te je prevariti pričama o zaradi od videa.';
+    if (s >= 4) return 'Većina mitova ti nije promakla. Ostalo je još par stvari koje treba da vidiš iznutra.';
+    if (s >= 2) return 'Pola tvrdnji te je zbunilo. Sasvim normalno, o ovome se u školi ne uči.';
+    return 'Skoro svaka tvrdnja te je zbunila. Ne brini, baš za to služi ovaj kviz.';
+  }
 
   /* ===== Pomoćne ===== */
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var smanjenPokret = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var KLJUC = 'moneticai-kviz-v1';
+  var KLJUC = 'moneticai-kviz-mit-ili-istina-v1';
   var robotSrc = $('#robotSlika').currentSrc || $('#robotSlika').src;
   document.documentElement.style.setProperty('--robot', 'url("' + robotSrc + '")');
   $('#analizaSlika').src = '../assets/img/robot-prsten-izrez.webp';
   $('#rezSlika').src = robotSrc;
   $$('[data-ikonica]').forEach(function (el) { el.innerHTML = IKONICE[el.getAttribute('data-ikonica')]; });
+  $('#ponudaLink').href = PODESAVANJA.studioLink;
 
   var stanje = noviStanje();
-  function noviStanje() { return { korak: 0, odgovori: [], vreme: null, tip: null, drugi: null, procenti: null, emailOk: false, plan: [false, false, false] }; }
+  function noviStanje() { return { korak: 0, odgovori: [], gotovo: false, emailOk: false, email: '' }; }
   function sacuvaj() { try { localStorage.setItem(KLJUC, JSON.stringify(stanje)); } catch (e) {} }
   function ucitaj() { try { var s = JSON.parse(localStorage.getItem(KLJUC) || 'null'); return s && typeof s === 'object' ? s : null; } catch (e) { return null; } }
+  function brojOdgovorenih() { return TVRDNJE.filter(function (p, k) { return !!stanje.odgovori[k]; }).length; }
+  function brojTacnih() { return TVRDNJE.filter(function (p, k) { return stanje.odgovori[k] === p.odgovor; }).length; }
 
   function obavesti(tekst) {
     var o = $('#obavestenje');
@@ -812,17 +814,20 @@ body:not([data-ekran="uvod"]) .scena::after{content:"";position:absolute;inset:0
     if (!svg || smanjenPokret) return;
     svg.classList.remove('radi'); void svg.getBoundingClientRect(); svg.classList.add('radi');
   }
-  var keseSlika = {};
-  function ucitajSlikuTipa(tip) {
-    if (!keseSlika[tip]) {
-      keseSlika[tip] = new Promise(function (res) {
-        var src = PODESAVANJA.slikeTipova[tip].src, img = new Image();
-        img.onload = function () { res(src); };
-        img.onerror = function () { res(null); };
-        img.src = src;
-      });
+  // tekst sa [[kljuc|Naziv]] pretvara u tekst + link iz PODESAVANJA
+  function upisiTekst(el, tekst) {
+    el.textContent = '';
+    var delovi = tekst.split(/\[\[(\w+)\|([^\]]+)\]\]/);
+    for (var i = 0; i < delovi.length; i += 3) {
+      if (delovi[i]) el.appendChild(document.createTextNode(delovi[i]));
+      if (i + 2 < delovi.length) {
+        var a = document.createElement('a');
+        a.href = PODESAVANJA[delovi[i + 1] + 'Link'] || '#';
+        a.target = '_blank'; a.rel = 'noopener sponsored';
+        a.textContent = delovi[i + 2];
+        el.appendChild(a);
+      }
     }
-    return keseSlika[tip];
   }
 
   /* ===== Ekrani ===== */
@@ -845,31 +850,27 @@ body:not([data-ekran="uvod"]) .scena::after{content:"";position:absolute;inset:0
     if (stari && !odmah && !smanjenPokret) { stari.classList.add('izlazi'); setTimeout(ulaz, 240); } else { ulaz(); }
   }
 
-  /* ===== Kviz ===== */
-  var zakljucano = false;
+  /* ===== Tvrdnje ===== */
   function postaviNapredak(udeo) { $('#miniLuk').style.strokeDashoffset = String(100 - udeo * 100); }
 
   function prikaziPitanje(smer) {
-    var p = PITANJA[stanje.korak], telo = $('#kvizTelo');
+    var p = TVRDNJE[stanje.korak], telo = $('#kvizTelo');
     function nacrtaj() {
       $('#brojPitanja').textContent = stanje.korak + 1;
       $('#pitanje').textContent = p.tekst;
-      $('#pomoc').textContent = p.pomoc || '';
-      var lista = $('#odgovori'); lista.innerHTML = '';
-      var prethodni = p.vreme ? stanje.vreme : stanje.odgovori[stanje.korak];
-      p.odgovori.forEach(function (o, i) {
+      var lista = $('#odgovori'); lista.innerHTML = ''; lista.classList.remove('zakljucani');
+      ODGOVORI.forEach(function (o, i) {
         var b = document.createElement('button');
-        var vrednost = p.vreme ? o.v : o.t;
-        b.type = 'button'; b.className = 'odgovor';
-        b.innerHTML = '<span class="odgovor__krug" aria-hidden="true"></span><span class="odgovor__tekst"></span><span class="odgovor__taster" aria-hidden="true">' + (i + 1) + '</span>';
+        b.type = 'button'; b.className = 'odgovor'; b.setAttribute('data-vrednost', o.v);
+        b.innerHTML = '<span class="odgovor__krug" aria-hidden="true"></span><span class="odgovor__tekst"></span><span class="odgovor__znak" aria-hidden="true"></span><span class="odgovor__taster" aria-hidden="true">' + (i + 1) + '</span>';
         b.querySelector('.odgovor__tekst').textContent = o.tekst;
-        var izabran = prethodni !== undefined && prethodni !== null && prethodni === vrednost;
-        b.classList.toggle('izabran', izabran);
-        b.setAttribute('aria-pressed', izabran ? 'true' : 'false');
+        b.setAttribute('aria-pressed', 'false');
         b.addEventListener('click', function () { izaberi(i); });
         lista.appendChild(b);
       });
-      postaviNapredak(stanje.korak / PITANJA.length);
+      if (stanje.odgovori[stanje.korak]) otkrij(false);
+      else $('#otkrice').hidden = true;
+      postaviNapredak(brojOdgovorenih() / TVRDNJE.length);
       $('#mini').classList.remove('pun');
     }
     if (!smer || smanjenPokret || !telo.animate) { nacrtaj(); return; }
@@ -877,39 +878,64 @@ body:not([data-ekran="uvod"]) .scena::after{content:"";position:absolute;inset:0
     izlaz.onfinish = function () {
       nacrtaj();
       telo.animate([{ opacity: 0, transform: 'translateX(' + (26 * smer) + 'px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' });
+      var vrh = $('#kviz').getBoundingClientRect().top;
+      if (vrh < 0) window.scrollTo(0, 0);
       try { $('#pitanje').focus({ preventScroll: true }); } catch (e) {}
     };
   }
 
+  // pokazuje tačan odgovor i objašnjenje
+  function otkrij(animiraj) {
+    var p = TVRDNJE[stanje.korak], izbor = stanje.odgovori[stanje.korak], pogodak = izbor === p.odgovor;
+    $('#odgovori').classList.add('zakljucani');
+    $$('#odgovori .odgovor').forEach(function (b) {
+      var v = b.getAttribute('data-vrednost');
+      b.classList.remove('tacan', 'promasen', 'ugaseno');
+      b.setAttribute('aria-pressed', v === izbor ? 'true' : 'false');
+      b.setAttribute('aria-disabled', 'true');
+      if (v === p.odgovor) { b.classList.add('tacan'); b.querySelector('.odgovor__znak').innerHTML = IKONICA_CEK; }
+      else if (v === izbor) { b.classList.add('promasen'); b.querySelector('.odgovor__znak').innerHTML = IKONICA_X; }
+      else b.classList.add('ugaseno');
+    });
+    $('#otkriceOznaka').textContent = p.odgovor === 'mit' ? 'Mit' : 'Istina';
+    $('#otkricePresuda').textContent = pogodak ? POHVALE[stanje.korak % POHVALE.length] : UTESE[stanje.korak % UTESE.length];
+    upisiTekst($('#otkriceTekst'), p.objasnjenje);
+    $('#dalje').innerHTML = (stanje.korak < TVRDNJE.length - 1 ? 'Sledeća tvrdnja ' : 'Vidi rezultat ') + IKONICA_DALJE;
+    var o = $('#otkrice');
+    o.hidden = false;
+    if (animiraj && !smanjenPokret) { o.classList.remove('ulazi'); void o.offsetWidth; o.classList.add('ulazi'); }
+  }
+
   function izaberi(i) {
-    if (zakljucano) return;
-    zakljucano = true;
-    var p = PITANJA[stanje.korak];
-    $$('#odgovori .odgovor').forEach(function (d, j) { d.classList.toggle('izabran', j === i); d.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
-    if (p.vreme) stanje.vreme = p.odgovori[i].v; else stanje.odgovori[stanje.korak] = p.odgovori[i].t;
-    postaviNapredak((stanje.korak + 1) / PITANJA.length);
+    if (aktivan !== 'kviz' || stanje.odgovori[stanje.korak]) return;
+    stanje.odgovori[stanje.korak] = ODGOVORI[i].v;
     sacuvaj();
+    postaviNapredak(brojOdgovorenih() / TVRDNJE.length);
+    if (brojOdgovorenih() === TVRDNJE.length) { var mini = $('#mini'); mini.classList.remove('pun'); void mini.offsetWidth; mini.classList.add('pun'); }
+    otkrij(true);
     setTimeout(function () {
-      zakljucano = false;
-      if (aktivan !== 'kviz') return;
-      if (stanje.korak < PITANJA.length - 1) {
-        stanje.korak++;
-        prikaziPitanje(1);
-      } else {
-        zavrsiKviz();
-      }
-    }, smanjenPokret ? 150 : 430);
+      try { $('#dalje').focus({ preventScroll: true }); } catch (e) {}
+      // na telefonu pomeri ekran da se vide objašnjenje i dugme
+      var r = $('#otkrice').getBoundingClientRect();
+      if (r.bottom > window.innerHeight) window.scrollBy({ top: r.bottom - window.innerHeight + 18, behavior: smanjenPokret ? 'auto' : 'smooth' });
+    }, 80);
+  }
+
+  function dalje() {
+    if (aktivan !== 'kviz' || !stanje.odgovori[stanje.korak]) return;
+    if (stanje.korak < TVRDNJE.length - 1) { stanje.korak++; sacuvaj(); prikaziPitanje(1); }
+    else zavrsiKviz();
   }
 
   function kreni() {
-    var emailOk = stanje.emailOk;
-    stanje = noviStanje(); stanje.emailOk = emailOk; sacuvaj();
+    var emailOk = stanje.emailOk, email = stanje.email;
+    stanje = noviStanje(); stanje.emailOk = emailOk; stanje.email = email; sacuvaj();
     istorija('pushState', { e: 'kviz' });
     prikazi('kviz');
     prikaziPitanje(0);
   }
 
-  /* Dugme "nazad" na telefonu vraća na prethodno pitanje, a ne napolje sa stranice */
+  /* Dugme "nazad" na telefonu vraća na prethodnu tvrdnju, a ne napolje sa stranice */
   function istorija(metod, st) { try { history[metod](st, ''); } catch (e) {} }
   function prethodno() {
     if (aktivan !== 'kviz') return;
@@ -921,52 +947,24 @@ body:not([data-ekran="uvod"]) .scena::after{content:"";position:absolute;inset:0
     if (aktivan === 'kviz') {
       if (stanje.korak > 0) { prethodno(); istorija('pushState', { e: 'kviz' }); }
       else { prikazi('uvod'); }
-    } else if (aktivan === 'email' || aktivan === 'analiza') {
-      stanje.korak = PITANJA.length - 1; prikazi('kviz'); prikaziPitanje(0); istorija('pushState', { e: 'kviz' });
+    } else if (aktivan === 'analiza' || aktivan === 'email') {
+      stanje.korak = TVRDNJE.length - 1; prikazi('kviz'); prikaziPitanje(0); istorija('pushState', { e: 'kviz' });
     } else if (aktivan === 'rezultat') {
       prikazi('uvod');
-    } else if (s && s.e === 'rezultat' && stanje.tip && stanje.emailOk) {
-      popuniRezultat(); prikazi('rezultat'); setTimeout(animirajTrake, 400);
+    } else if (s && s.e === 'rezultat' && stanje.gotovo && stanje.emailOk) {
+      otkrijRezultat();
     }
   });
 
-  /* ===== Bodovanje ===== */
-  function izracunaj() {
-    var b = { m: 0, h: 0, s: 0, i: 0 };
-    stanje.odgovori.slice(0, BROJ_TIPSKIH).forEach(function (t) { if (b[t] !== undefined) b[t]++; });
-    var red = function (kandidati) {
-      var q3 = stanje.odgovori[2], q1 = stanje.odgovori[0];
-      if (kandidati.indexOf(q3) > -1) return q3;
-      if (kandidati.indexOf(q1) > -1) return q1;
-      return kandidati[0];
-    };
-    var maxKreator = Math.max(b.m, b.h, b.s), tip;
-    if (b.i > maxKreator) tip = 'i';
-    else tip = red(['m', 'h', 's'].filter(function (t) { return b[t] === maxKreator; }));
-    var ostali = ['m', 'h', 's', 'i'].filter(function (t) { return t !== tip; });
-    var maxOstali = Math.max.apply(null, ostali.map(function (t) { return b[t]; }));
-    var drugi = maxOstali > 0 ? red(ostali.filter(function (t) { return b[t] === maxOstali; })) : null;
-    // procenti koji uvek daju zbir 100
-    var sirovo = ['m', 'h', 's', 'i'].map(function (t) { return { t: t, v: b[t] * 100 / BROJ_TIPSKIH }; });
-    var zaokruzeno = sirovo.map(function (x) { return { t: x.t, v: Math.floor(x.v), ostatak: x.v - Math.floor(x.v) }; });
-    var falI = 100 - zaokruzeno.reduce(function (a, x) { return a + x.v; }, 0);
-    zaokruzeno.slice().sort(function (a, c) { return c.ostatak - a.ostatak; }).slice(0, falI).forEach(function (x) { x.v++; });
-    var procenti = {}; zaokruzeno.forEach(function (x) { procenti[x.t] = x.v; });
-    stanje.tip = tip; stanje.drugi = drugi; stanje.procenti = procenti;
-    sacuvaj();
-  }
-
+  /* ===== Kraj kviza i analiza ===== */
   function zavrsiKviz() {
-    izracunaj();
-    ucitajSlikuTipa(stanje.tip); // učitava se dok traje analiza
-    postaviNapredak(1);
-    var mini = $('#mini'); mini.classList.remove('pun'); void mini.offsetWidth; mini.classList.add('pun');
-    setTimeout(function () { prikazi('analiza', false, pokreniAnalizu); }, smanjenPokret ? 60 : 650);
+    stanje.gotovo = true; sacuvaj();
+    setTimeout(function () { prikazi('analiza', false, pokreniAnalizu); }, smanjenPokret ? 60 : 200);
   }
 
   function pokreniAnalizu() {
     var prsten = $('#analizaPrsten'), luk = $('#punjenjeLuk'), koraci = $$('#koraci li');
-    var trajanje = smanjenPokret ? 700 : 2700;
+    var trajanje = smanjenPokret ? 700 : 2400;
     prsten.classList.remove('upaljen');
     koraci.forEach(function (li) { li.classList.remove('gotovo'); });
     luk.style.transition = 'none'; luk.style.strokeDashoffset = '100'; void luk.getBoundingClientRect();
@@ -976,12 +974,12 @@ body:not([data-ekran="uvod"]) .scena::after{content:"";position:absolute;inset:0
     });
     koraci.forEach(function (li, i) { setTimeout(function () { li.classList.add('gotovo'); }, trajanje * (i + 0.75) / koraci.length); });
     setTimeout(function () { prsten.classList.add('upaljen'); }, trajanje);
-    $('#maglaIme').textContent = TIPOVI[stanje.tip].ime;
+    $('#maglaIme').textContent = brojTacnih() + ' od ' + TVRDNJE.length + ' tačno';
     setTimeout(function () {
       if (aktivan !== 'analiza') return;
       if (stanje.emailOk) otkrijRezultat();
-      else { prikazi('email'); }
-    }, trajanje + (smanjenPokret ? 150 : 950));
+      else prikazi('email');
+    }, trajanje + (smanjenPokret ? 150 : 900));
   }
 
   /* ===== Email i MailerLite ===== */
@@ -1009,8 +1007,7 @@ body:not([data-ekran="uvod"]) .scena::after{content:"";position:absolute;inset:0
   }
   function ispravan(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
 
-  function posaljiMailerLite(email) {
-    var forma = PODESAVANJA.mailerliteForme[stanje.tip] || PODESAVANJA.mailerliteForme.h;
+  function posaljiMailerLite(forma, email) {
     var telo = new URLSearchParams();
     telo.append('fields[email]', email);
     telo.append('ml-submit', '1');
@@ -1042,128 +1039,40 @@ body:not([data-ekran="uvod"]) .scena::after{content:"";position:absolute;inset:0
     }
     var otkljucaj = $('#otkljucaj');
     otkljucaj.disabled = true; otkljucaj.textContent = 'Otključavam…';
-    posaljiMailerLite(v);
-    stanje.emailOk = true; sacuvaj();
+    posaljiMailerLite(PODESAVANJA.formaRezultat, v);
+    stanje.emailOk = true; stanje.email = v; sacuvaj();
     setTimeout(function () { otkljucaj.disabled = false; otkljucaj.textContent = 'Otključaj rezultat'; otkrijRezultat(); }, smanjenPokret ? 100 : 600);
   });
   $('#polje').addEventListener('input', function () { this.removeAttribute('aria-invalid'); });
 
+  // klik na "Uđi u studio": beleži u MailerLite-u da je otišao u studio (podsetnik mu onda ne stiže)
+  $('#ponudaLink').addEventListener('click', function () {
+    if (stanje.email && !stanje.kliknuoStudio) {
+      stanje.kliknuoStudio = true; sacuvaj();
+      posaljiMailerLite(PODESAVANJA.formaKlikStudio, stanje.email);
+    }
+  });
+
   /* ===== Rezultat ===== */
   function popuniRezultat() {
-    var tip = stanje.tip, T = TIPOVI[tip], vreme = stanje.vreme == null ? 1 : stanje.vreme;
-    $('#rezImeTekst').textContent = T.ime;
-    $('#rezKratko').textContent = T.kratko;
-    $('#rezJaca').textContent = T.jaca;
-    $('#rezCitat').textContent = T.story;
-    $('#rezIkonica').innerHTML = IKONICE[tip];
-    document.title = T.ime + ' | Koji si tip AI kreatora?';
-
-    // kartica tipa: slika tipa, a dok se ne učita (ili ako je nema) robot iz logoa
-    function postaviKarticu(src, p) {
-      var krug = $('#rezSjajKrug');
-      $('#rezSlika').src = src;
-      $('#rezSlika').alt = 'Robot moneticai kao ' + T.ime;
-      krug.setAttribute('cx', p[0]); krug.setAttribute('cy', p[1]); krug.setAttribute('r', p[2]);
-      krug.setAttribute('transform', 'rotate(-90 ' + p[0] + ' ' + p[1] + ')');
-    }
-    slikaTipa = null;
-    postaviKarticu(robotSrc, [50, 50, 33.5]);
-    ucitajSlikuTipa(tip).then(function (src) {
-      if (src && stanje.tip === tip) { postaviKarticu(src, PODESAVANJA.slikeTipova[tip].prsten); slikaTipa = src; }
-    });
-
-    // profil
-    var redosled = ['m', 'h', 's', 'i'].sort(function (a, b) { return (stanje.procenti[b] - stanje.procenti[a]) || (a === tip ? -1 : b === tip ? 1 : 0); });
-    var lista = $('#rezProfil'); lista.innerHTML = '';
-    redosled.forEach(function (t) {
+    var s = brojTacnih(), n = TVRDNJE.length;
+    $('#rezImeTekst').textContent = s + ' od ' + n;
+    $('#rezKratko').textContent = tekstZaRezultat(s);
+    $('#rezIkonica').innerHTML = IKONICE.sijalica;
+    document.title = s + ' od ' + n + ' tačno | Mit ili istina?';
+    var lista = $('#rezZnanje'); lista.innerHTML = '';
+    TVRDNJE.forEach(function (p, k) {
+      var tacno = stanje.odgovori[k] === p.odgovor;
       var li = document.createElement('li');
-      if (t === tip) li.className = 'prvi';
-      li.innerHTML = '<span class="profil__ime"></span><span class="profil__posto">' + stanje.procenti[t] + '%</span><span class="profil__traka"><span data-sirina="' + stanje.procenti[t] + '"></span></span>';
-      li.querySelector('.profil__ime').textContent = TIPOVI[t].ime;
+      if (!tacno) li.className = 'novo';
+      li.innerHTML = '<span class="znanje__znak" aria-hidden="true">' + (tacno ? IKONICA_CEK : IKONICE.sijalica) + '</span><span class="znanje__tekst"></span>';
+      var t = li.querySelector('.znanje__tekst');
+      t.textContent = p.znanje;
+      var oz = document.createElement('span');
+      if (tacno) { oz.className = 'sr-only'; oz.textContent = ' (tačan odgovor)'; }
+      else { oz.className = 'znanje__novo'; oz.textContent = 'Novo za tebe'; }
+      t.appendChild(oz);
       lista.appendChild(li);
-    });
-    $('#rezDrugi').textContent = stanje.procenti[tip] === 100
-      ? 'Svih 6 odgovora pokazuje isti tip. Retko je ovako čist rezultat.'
-      : (stanje.drugi ? TIPOVI[stanje.drugi].drugi : '');
-
-    // plan prilagođen vremenu
-    var oznake = vreme === 0 ? ['Dan 1 i 2', 'Dan 3 i 4', 'Dan 5 do 7'] : ['Dan 1', 'Dan 2', 'Dan 3'];
-    $('#hPlan').textContent = vreme === 0 ? 'Tvoj plan za prvu nedelju' : 'Tvoj plan za prva 3 dana';
-    $('#planNapomena').textContent = vreme === 0
-      ? 'Imaš manje od sat dnevno, zato je plan raspoređen na nedelju dana. Bolje polako i redovno nego brzo pa nikad.'
-      : vreme === 1
-        ? 'Sat do dva dnevno je sasvim dovoljno za ovaj plan. Štikliraj dan kad ga završiš.'
-        : 'Imaš 2 sata ili više dnevno. Ako ti krene, slobodno spoji dva dana u jedan.';
-    var plan = $('#rezPlan'); plan.innerHTML = '';
-    if (!Array.isArray(stanje.plan)) stanje.plan = [false, false, false];
-    T.plan.forEach(function (tekst, i) {
-      var li = document.createElement('li'); li.className = 'plan__dan';
-      li.innerHTML = '<label><input type="checkbox"><span class="plan__oznaka"></span><span class="plan__tekst"></span><span class="plan__cek" aria-hidden="true">' + IKONICA_CEK + '</span></label>';
-      li.querySelector('.plan__oznaka').textContent = oznake[i];
-      li.querySelector('.plan__tekst').textContent = tekst;
-      var cb = li.querySelector('input');
-      cb.checked = !!stanje.plan[i];
-      cb.setAttribute('aria-label', oznake[i] + ': ' + tekst);
-      // .plan__cek je posle .plan__tekst u DOM-u, pa ~ selektori rade
-      cb.addEventListener('change', function () {
-        stanje.plan[i] = cb.checked; sacuvaj(); azurirajPlan();
-        if (stanje.plan.every(Boolean)) { obavesti('Sva tri koraka su urađena. Svaka čast!'); sjaj($('#rezSjaj')); }
-      });
-      plan.appendChild(li);
-    });
-    azurirajPlan();
-
-    // ponuda: prava korica, a ako se ne učita, nacrtana knjiga
-    var ponuda = $('#ponuda');
-    function korica(src, alt, rezerva) {
-      var v = $('#ponudaVizual'); if (!v) return;
-      var img = document.createElement('img');
-      img.className = 'ponuda__korica'; img.alt = alt; img.decoding = 'async';
-      img.onload = function () { v.innerHTML = ''; v.appendChild(img); };
-      img.onerror = function () { v.innerHTML = rezerva; };
-      img.src = src;
-    }
-    if (tip === 'i') {
-      var knjiga7 = '<div class="knjiga knjiga--svetla"><span class="knjiga__prsten"></span><div><div class="knjiga__naslov"><span>7 dana</span><br>do prvog AI projekta</div><span class="knjiga__pod">Besplatan vodič</span></div></div>';
-      ponuda.innerHTML =
-        '<div class="ponuda__vizual" id="ponudaVizual"></div>' +
-        '<div class="ponuda__tekst"><span class="pilula">Tvoj sledeći korak</span><h2 id="hPonuda">7 dana do prvog AI projekta</h2>' +
-        '<p>Besplatan vodič: za 7 dana, po 20 minuta dnevno, uz AI alate napraviš starter kit za svoj brend, korak po korak.</p>' +
-        '<ul class="ponuda__lista"><li>' + IKONICA_CEK + 'Bez ijedne linije koda</li><li>' + IKONICA_CEK + 'Ime, logo, landing stranica i Instagram profil</li><li>' + IKONICA_CEK + 'AI vizuali, chatbot i email lista</li></ul>' +
-        '<div class="ponuda__dno"><div class="cena"><span class="cena__sada">Besplatno</span></div>' +
-        '<a class="dugme dugme--glavno" id="ponudaLink" target="_blank" rel="noopener">Preuzmi besplatno ' + IKONICA_STRELICA + '</a></div>' +
-        '<p class="ponuda__sitno">Kad ga završiš, uradi kviz ponovo. Možda te iznenadi rezultat.</p></div>';
-      $('#ponudaLink').href = PODESAVANJA.sedamDanaLink;
-      korica(PODESAVANJA.sedamDanaKorica, 'Korica vodiča 7 dana do prvog AI projekta', knjiga7);
-    } else {
-      var knjigaK = '<div class="knjiga"><span class="knjiga__prsten"></span><div><div class="knjiga__naslov">Keš<span>Klip</span></div><span class="knjiga__pod">Laka AI zarada</span></div></div>';
-      ponuda.innerHTML =
-        '<div class="ponuda__vizual" id="ponudaVizual"></div>' +
-        '<div class="ponuda__tekst"><span class="pilula">Tvoj sledeći korak</span><h2 id="hPonuda">KešKlip: Laka AI zarada</h2>' +
-        '<p id="ponudaTekst"></p>' +
-        '<ul class="ponuda__lista"><li>' + IKONICA_CEK + 'AI videi bez kamere i bez iskustva</li><li>' + IKONICA_CEK + 'Whop Content Rewards: brendovi plaćaju preglede</li><li>' + IKONICA_CEK + 'Od ideje do objave, za 2 sata dnevno</li></ul>' +
-        '<div class="ponuda__dno"><div class="cena"><span class="cena__sada"></span><span class="cena__stara"></span><span class="cena__oznaka"></span></div>' +
-        '<a class="dugme dugme--glavno" id="ponudaLink" target="_blank" rel="noopener">Pogledaj KešKlip ' + IKONICA_STRELICA + '</a></div>' +
-        '<p class="ponuda__sitno">PDF vodič. Kupovina i preuzimanje preko Whop-a.</p></div>';
-      $('#ponudaTekst').textContent = T.ponuda;
-      $('.cena__sada', ponuda).textContent = PODESAVANJA.cenaSada;
-      $('.cena__stara', ponuda).textContent = PODESAVANJA.cenaStara;
-      $('.cena__oznaka', ponuda).textContent = PODESAVANJA.cenaNapomena;
-      $('#ponudaLink').href = PODESAVANJA.kesklipLink + '&utm_campaign=kviz_' + tip;
-      korica(PODESAVANJA.slikaKesklip, 'Korica e-knjige KešKlip: Laka AI zarada', knjigaK);
-    }
-  }
-  var slikaTipa = null;
-
-  function azurirajPlan() {
-    var gotovo = stanje.plan.filter(Boolean).length;
-    $('#planStanje').textContent = gotovo === 3 ? 'Sve urađeno' : gotovo + ' od 3 urađeno';
-  }
-
-  function animirajTrake() {
-    $$('#rezProfil [data-sirina]').forEach(function (s, i) {
-      s.style.width = '0';
-      setTimeout(function () { s.style.width = s.getAttribute('data-sirina') + '%'; }, smanjenPokret ? 0 : 140 * i);
     });
   }
 
@@ -1172,7 +1081,7 @@ body:not([data-ekran="uvod"]) .scena::after{content:"";position:absolute;inset:0
     istorija('replaceState', { e: 'rezultat' });
     prikazi('rezultat');
     setTimeout(function () {
-      animirajTrake(); sjaj($('#rezSjaj'));
+      sjaj($('#rezSjaj'));
       var k = $('#rezKartica');
       if (k && !smanjenPokret) { k.classList.remove('sija'); void k.offsetWidth; k.classList.add('sija'); }
     }, smanjenPokret ? 0 : 520);
@@ -1192,10 +1101,10 @@ body:not([data-ekran="uvod"]) .scena::after{content:"";position:absolute;inset:0
     });
   }
   $('#dugmePodeli').addEventListener('click', function () {
-    var T = TIPOVI[stanje.tip], url = linkKviza();
-    var tekst = 'Ja sam ' + T.ime + '. Koji si tip AI kreatora ti? Proveri za 2 minuta:';
+    var url = linkKviza();
+    var tekst = 'Imam ' + brojTacnih() + ' od ' + TVRDNJE.length + ' tačnih u kvizu Mit ili istina o zaradi od videa. Proveri koliko ti znaš:';
     if (navigator.share) {
-      navigator.share({ title: 'Koji si tip AI kreatora?', text: tekst, url: url }).catch(function () {});
+      navigator.share({ title: 'Mit ili istina?', text: tekst, url: url }).catch(function () {});
     } else {
       kopiraj(tekst + ' ' + url).then(function () { obavesti('Link je kopiran. Pošalji ga drugaru.'); }, function () { obavesti(url); });
     }
@@ -1214,16 +1123,16 @@ body:not([data-ekran="uvod"]) .scena::after{content:"";position:absolute;inset:0
     return redovi;
   }
   function napraviStory() {
-    var T = TIPOVI[stanje.tip];
+    var s = brojTacnih(), n = TVRDNJE.length;
     var sobaUrl = (getComputedStyle(document.documentElement).getPropertyValue('--soba').match(/url\(["']?(.*?)["']?\)/) || [])[1];
-    var uzorak = 'Istraživač Montažer KešKlip čćšžđ ČĆŠŽĐ';
+    var uzorak = 'Moj rezultat Content Rewards 0123456789/ čćšžđ ČĆŠŽĐ';
     var fontovi = Promise.all(['800 120px Poppins', '700 48px Poppins', '600 40px Poppins', '500 40px Poppins'].map(function (f) { return document.fonts ? document.fonts.load(f, uzorak) : null; })).catch(function () {});
-    return Promise.all([ucitajSliku(sobaUrl), ucitajSliku(slikaTipa || robotSrc), fontovi]).then(function (r) {
+    return Promise.all([ucitajSliku(sobaUrl), ucitajSliku(robotSrc), fontovi]).then(function (r) {
       var soba = r[0], slika = r[1];
       var c = document.createElement('canvas'); c.width = 1080; c.height = 1920;
       var x = c.getContext('2d');
       // pozadina: soba
-      var s = Math.max(1080 / soba.width, 1920 / soba.height), sw = soba.width * s, sh = soba.height * s;
+      var sk = Math.max(1080 / soba.width, 1920 / soba.height), sw = soba.width * sk, sh = soba.height * sk;
       x.drawImage(soba, (1080 - sw) / 2, (1920 - sh) / 2, sw, sh);
       var g = x.createLinearGradient(0, 0, 0, 1920);
       g.addColorStop(0, 'rgba(255,246,234,.62)'); g.addColorStop(.5, 'rgba(255,246,234,.38)'); g.addColorStop(1, 'rgba(110,50,16,.34)');
@@ -1231,7 +1140,7 @@ body:not([data-ekran="uvod"]) .scena::after{content:"";position:absolute;inset:0
       var aura = x.createRadialGradient(540, 700, 60, 540, 700, 520);
       aura.addColorStop(0, 'rgba(255,150,70,.45)'); aura.addColorStop(1, 'rgba(255,150,70,0)');
       x.fillStyle = aura; x.fillRect(0, 160, 1080, 1100);
-      // kartica tipa sa senkom i svetlom ivicom
+      // kartica sa robotom
       var d = 660, KX = 540 - d / 2, KY = 372, KR = 48;
       x.save(); x.shadowColor = 'rgba(110,45,10,.5)'; x.shadowBlur = 70; x.shadowOffsetY = 34;
       x.fillStyle = '#3a2418'; zaobljeno(x, KX, KY, d, d, KR); x.fill(); x.restore();
@@ -1245,24 +1154,20 @@ body:not([data-ekran="uvod"]) .scena::after{content:"";position:absolute;inset:0
       // pilula
       x.textAlign = 'center';
       x.font = '600 36px Poppins';
-      var pt = 'Moj tip AI kreatora', pw = x.measureText(pt).width + 64;
+      var pt = 'Mit ili istina?', pw = x.measureText(pt).width + 64;
       x.fillStyle = '#2B1A12'; zaobljeno(x, 540 - pw / 2, 262, pw, 72, 36); x.fill();
       x.fillStyle = '#FF8157'; x.fillText(pt, 540, 299);
-      // ime tipa
-      var vel = 128; x.font = '800 ' + vel + 'px Poppins';
-      while (x.measureText(T.ime).width > 960 && vel > 80) { vel -= 4; x.font = '800 ' + vel + 'px Poppins'; }
-      var redoviImena = prelomi(x, T.ime, 960), y = 1112;
-      x.font = '700 48px Poppins'; x.fillStyle = '#6A4C3B'; x.fillText('Ja sam', 540, y);
-      y += 34 + vel * .58;
-      x.font = '800 ' + vel + 'px Poppins'; x.fillStyle = '#FF5733';
-      redoviImena.forEach(function (red) { x.fillText(red, 540, y); y += vel * 1.02; });
-      // citat
-      x.font = '500 44px Poppins'; x.fillStyle = '#2B1A12';
-      y += 6 - vel * .02;
-      prelomi(x, T.story, 860).forEach(function (red) { x.fillText(red, 540, y); y += 62; });
+      // rezultat
+      x.font = '700 48px Poppins'; x.fillStyle = '#6A4C3B'; x.fillText('Moj rezultat', 540, 1100);
+      x.font = '800 180px Poppins'; x.fillStyle = '#FF5733'; x.fillText(s + '/' + n, 540, 1222);
+      x.font = '500 44px Poppins'; x.fillStyle = '#2B1A12'; x.fillText('tačnih u kvizu o zaradi od videa', 540, 1342);
+      // pitanje za drugare
+      x.font = '700 54px Poppins'; x.fillStyle = '#2B1A12';
+      var y = 1440;
+      prelomi(x, 'Znaš li šta je Content Rewards?', 900).forEach(function (red) { x.fillText(red, 540, y); y += 66; });
       // poziv
-      var yPoziv = Math.max(y + 40, 1500);
-      x.font = '600 36px Poppins'; x.fillStyle = '#6A4C3B'; x.fillText('Saznaj svoj tip na', 540, yPoziv);
+      var yPoziv = y + 30;
+      x.font = '600 36px Poppins'; x.fillStyle = '#6A4C3B'; x.fillText('Proveri na', 540, yPoziv);
       x.font = '700 46px Poppins'; x.fillStyle = '#FF5733'; x.fillText(PODESAVANJA.kvizLink.replace(/^https?:\/\//, '').replace(/\/$/, ''), 540, yPoziv + 58);
       return new Promise(function (res) { c.toBlob(function (b) { res(b); }, 'image/png'); });
     });
@@ -1283,11 +1188,11 @@ body:not([data-ekran="uvod"]) .scena::after{content:"";position:absolute;inset:0
   });
   $('#modalSacuvaj').addEventListener('click', function () {
     if (!storyBlob) return;
-    var ime = 'moj-tip-' + TIPOVI[stanje.tip].ime.toLowerCase().replace(/\s+/g, '-').normalize('NFD').replace(/[̀-ͯ]/g, '') + '.png';
+    var ime = 'moj-rezultat-mit-ili-istina.png';
     var fajl = null;
     try { fajl = new File([storyBlob], ime, { type: 'image/png' }); } catch (e) {}
     if (fajl && navigator.canShare && navigator.canShare({ files: [fajl] })) {
-      navigator.share({ files: [fajl], title: 'Moj tip AI kreatora' }).catch(function () {});
+      navigator.share({ files: [fajl], title: 'Mit ili istina?' }).catch(function () {});
       return;
     }
     var a = document.createElement('a'); a.href = storyUrl; a.download = ime; document.body.appendChild(a); a.click(); a.remove();
@@ -1301,55 +1206,28 @@ body:not([data-ekran="uvod"]) .scena::after{content:"";position:absolute;inset:0
   $('#kreni').addEventListener('click', function () { sjaj($('#uvodSjaj')); setTimeout(kreni, smanjenPokret ? 0 : 220); });
   $('#kreni').addEventListener('mouseenter', function () { sjaj($('#uvodSjaj')); });
   $('#nazad').addEventListener('click', prethodno);
+  $('#dalje').addEventListener('click', dalje);
   $('#dugmePonovo').addEventListener('click', kreni);
 
   document.addEventListener('keydown', function (e) {
     if (!$('#modal').hidden && e.key === 'Escape') { zatvoriModal(); return; }
     if (aktivan !== 'kviz' || e.altKey || e.ctrlKey || e.metaKey) return;
-    var n = parseInt(e.key, 10), dugmad = $$('#odgovori .odgovor');
-    if (n >= 1 && n <= dugmad.length) { e.preventDefault(); izaberi(n - 1); }
-    else if ((e.key === 'Backspace' || e.key === 'ArrowLeft') && document.activeElement.tagName !== 'INPUT') { e.preventDefault(); prethodno(); }
+    var odgovoreno = !!stanje.odgovori[stanje.korak], fokus = document.activeElement.tagName;
+    if (!odgovoreno && (e.key === '1' || e.key === '2')) { e.preventDefault(); izaberi(parseInt(e.key, 10) - 1); }
+    else if (odgovoreno && (e.key === 'ArrowRight' || (e.key === 'Enter' && fokus !== 'BUTTON' && fokus !== 'A'))) { e.preventDefault(); dalje(); }
+    else if ((e.key === 'Backspace' || e.key === 'ArrowLeft') && fokus !== 'INPUT') { e.preventDefault(); prethodno(); }
   });
-
-  /* ===== Prašina u sunčevom zraku ===== */
-  (function prasina() {
-    var c = $('#prasina'); if (!c || smanjenPokret || !c.getContext) return;
-    var x = c.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 1.5), W = 0, H = 0, cestice = [];
-    function velicina() { W = window.innerWidth; H = window.innerHeight; c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); }
-    function nova(svuda) {
-      return { x: Math.random() * W * .75, y: svuda ? Math.random() * H : H + 10, r: .6 + Math.random() * 1.9, vx: .04 + Math.random() * .16, vy: -(.05 + Math.random() * .2), a: .2 + Math.random() * .5, f: Math.random() * 6.28 };
-    }
-    velicina(); window.addEventListener('resize', velicina);
-    var N = W < 700 ? 22 : 42; for (var i = 0; i < N; i++) cestice.push(nova(true));
-    function korak() {
-      if (document.hidden) { requestAnimationFrame(korak); return; }
-      x.clearRect(0, 0, W, H);
-      for (var i = 0; i < cestice.length; i++) {
-        var p = cestice[i];
-        p.x += p.vx; p.y += p.vy; p.f += .012;
-        if (p.y < -12 || p.x > W + 12) { cestice[i] = nova(false); continue; }
-        var zrak = Math.max(.12, Math.min(1, 1.15 - p.x / (W * .8) - p.y / (H * 2.2)));
-        x.globalAlpha = p.a * (.55 + .45 * Math.sin(p.f)) * zrak;
-        x.fillStyle = '#FFEBC4';
-        x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.2832); x.fill();
-      }
-      x.globalAlpha = 1;
-      requestAnimationFrame(korak);
-    }
-    requestAnimationFrame(korak);
-  })();
 
   /* ===== Start ===== */
   var sacuvano = ucitaj();
   var ponovo = /[?&]ponovo\b/.test(location.search);
-  if (sacuvano && sacuvano.tip && sacuvano.emailOk && TIPOVI[sacuvano.tip] && sacuvano.procenti && !ponovo) {
+  if (sacuvano && sacuvano.gotovo && sacuvano.emailOk && Array.isArray(sacuvano.odgovori) && sacuvano.odgovori.length === TVRDNJE.length && !ponovo) {
     stanje = sacuvano;
     popuniRezultat();
     istorija('replaceState', { e: 'rezultat' });
     prikazi('rezultat', true);
-    setTimeout(animirajTrake, 300);
   } else {
-    if (sacuvano && sacuvano.emailOk) stanje.emailOk = true;
+    if (sacuvano && sacuvano.emailOk) { stanje.emailOk = true; stanje.email = sacuvano.email || ''; stanje.kliknuoStudio = !!sacuvano.kliknuoStudio; }
     istorija('replaceState', null);
     prikazi('uvod', true);
     setTimeout(function () { sjaj($('#uvodSjaj')); }, 700);
